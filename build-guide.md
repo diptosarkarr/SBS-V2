@@ -52,11 +52,11 @@ Default section order for a new service landing page (deviate only if the servic
 1. Page Title Banner
 2. Hero Section — secondary button always links to `#pricing` and reads "View Pricing & Plans"
 3. Capability/trust ribbon (icons or stats) — optional but common
-4. Pricing Section (`id="pricing"`) — see `design.md` §5.6 / §5.6.1 for card rules
-5. Detailed breakdown / process steps (scope grid, typically ~8 steps)
-6. Alternating storytelling feature rows (`.story-row`, `.is-reversed` on even rows)
-7. FAQ accordion
-8. Final consultation CTA banner
+4. Detailed breakdown / process steps (scope grid, typically ~8 steps)
+5. Alternating storytelling feature rows (`.story-row`, `.is-reversed` on even rows)
+6. FAQ accordion
+7. Pricing Section (`id="pricing"`) — see `design.md` §5.6 / §5.6.1 for card rules. **Pricing goes at the bottom, directly above the closing banner, never near the top** (client request 2026-12-08; the checker enforces it)
+8. Final consultation CTA banner (`id="consultation"`)
 
 If combining two services into one page, decide up front which is the "primary" flow (gets the multi-tier grid) and which is "secondary" (gets a single highlighted offer box, e.g. a Design Refresh box next to a New Build grid) — don't give both equal-weight competing grids unless the source data genuinely supports that.
 

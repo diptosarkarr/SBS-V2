@@ -446,25 +446,7 @@
     }
   }
 
-  /* ============================================================
-     PRICING SECTION
-     ============================================================ */
-  .pricing-section {
-    padding: var(--section-gap) 0;
-    background: #FFFFFF;
-  }
-
-  .pricing-outer-container {
-    background: #FFFFFF;
-    border: 1px solid var(--border-card);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-card);
-    padding: clamp(24px, 4vw, 44px);
-    max-width: 900px;
-    margin: 0 auto;
-  }
-
-  /* Pricing Factors Grid (What Affects Your Price) */
+  /* Scope grid (How it works) */
   .scope-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -848,20 +830,6 @@
   .section-note a:active {
     color: var(--brand-blue-hover) !important;
   }
-
-  /* Pricing cards: 2 columns on desktop, 1 on phones. The pricing plugin sets the same layout; this rule keeps it
-     whichever plugin version is installed (the order system's own stylesheet is 4 columns). */
-  .pricing-outer-container .pc-grid,
-  .pricing-accordion-body .pc-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @media (max-width: 600px) {
-    .pricing-outer-container .pc-grid,
-    .pricing-accordion-body .pc-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
 </style>
 
 <!-- ============================================================
@@ -899,7 +867,6 @@
         <div class="btn-group">
           <a href="/book-a-free-consultation/" class="btn btn-primary">Book a Free
             Consultation</a>
-          <a href="#pricing" class="btn btn-outline">View Pricing &amp; Plans</a>
         </div>
       </div>
 
@@ -971,33 +938,6 @@
     }
   })();
 </script>
-
-<!-- ============================================================
-     PRICING SECTION
-     ============================================================ -->
-<section class="pricing-section" id="pricing">
-  <div class="container">
-
-    <div class="section-header">
-      <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        Pricing
-      </div>
-      <h2 class="h2-title">Get started with your custom app.</h2>
-      <p class="lead-text">See the option below, or book a free consultation to talk it through.</p>
-    </div>
-
-    <div class="pricing-outer-container">
-      [sbs_pricing_cards ids="73" title="Custom Web & Mobile Apps"]
-    </div>
-
-    <p class="section-note">Looking for more ways to grow your business? Explore
-      <a class="related-link" href="/custom-web-development/">WordPress Website</a> and
-      <a class="related-link" href="/cybersecurity-email-backup/">Cybersecurity &amp; Email Backup</a>.
-    </p>
-
-  </div>
-</section>
 
 <!-- ============================================================
      HOW IT WORKS (SCOPE GRID)
@@ -1088,7 +1028,7 @@
           No install required. A web app runs directly in the browser on desktop or mobile, built around the specific
           process or tool your business needs, rather than a general-purpose website template.
         </p>
-        <a href="#pricing" class="story-link">View pricing<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        <a href="/book-a-free-consultation/" class="story-link">Book a consultation<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 12h14M13 5l7 7-7 7" />
           </svg></a>
@@ -1112,7 +1052,7 @@
           A mobile app is installed directly on a phone or tablet, built to your specification for the way your
           customers or team actually work, not a template.
         </p>
-        <a href="#pricing" class="story-link">View pricing<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        <a href="/book-a-free-consultation/" class="story-link">Book a consultation<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 12h14M13 5l7 7-7 7" />
           </svg></a>
@@ -1214,8 +1154,8 @@
         </div>
         <h2>Ready to scope your custom app?</h2>
         <p>
-          Book a free consultation and tell us what you're trying to build, and we'll help you choose the right platform
-          and next steps.
+          Book a free consultation to discuss your web or mobile app requirements, and we'll help you choose the right
+          platform and next steps.
         </p>
         <a href="/book-a-free-consultation/" class="btn btn-primary">Book a Free
           Consultation</a>
@@ -1244,5 +1184,11 @@
       </div>
 
     </div>
+
+    <p class="section-note">Looking for more ways to grow your business? Explore
+      <a class="related-link" href="/custom-web-development/">WordPress Website</a> and
+      <a class="related-link" href="/cybersecurity-email-backup/">Cybersecurity &amp; Email Backup</a>.
+    </p>
+
   </div>
 </section>

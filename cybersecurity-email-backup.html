@@ -14,7 +14,7 @@
       "@type": "Organization",
       "name": "Sites by Sara"
     },
-    "description": "Ongoing cybersecurity monitoring and email backup and recovery for your business email accounts."
+    "description": "Ongoing cybersecurity monitoring, email backup and recovery, and a free Cyber Score Card for your business email accounts."
   }
 </script>
 <!-- SEO: FAQPage structured data, generated from the same list as the visible FAQ -->
@@ -25,18 +25,26 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What does cybersecurity and email protection cover?",
+        "name": "What is a Cyber Score Card?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ongoing cybersecurity monitoring for your email accounts, along with email backup and recovery, to help keep your business protected."
+          "text": "A concise report that scans key areas of your digital footprint, such as dark web exposure and email and domain security, and shows where you are strong and where you are exposed."
         }
       },
       {
         "@type": "Question",
-        "name": "Can I see where my business stands on security first?",
+        "name": "What do I need to request one?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. We can run a free Cyber Score Card diagnostic so you can see where your business stands."
+          "text": "Just a short form with your name, company, website address, email, and phone number. We then send your personalized report to your email."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does the cybersecurity service cover?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Continuous email security, dark web checks for leaked passwords, and simple steps to reduce your risk, along with email backup and recovery."
         }
       },
       {
@@ -49,18 +57,10 @@
       },
       {
         "@type": "Question",
-        "name": "Can you help set up or move my email first?",
+        "name": "What happens to the information I submit?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. We also offer email setup and migration for Google Workspace and Microsoft 365."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I get started?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Start with the free Cyber Score Card or book a free consultation, and we will help you choose the right option."
+          "text": "We use it to prepare your report. Your privacy matters to us, and we will not sell your information."
         }
       }
     ]
@@ -862,6 +862,474 @@
       grid-template-columns: minmax(0, 1fr);
     }
   }
+
+  /* ============================================================
+     SALES PAGE ADDITIONS: hero checks, story checks, drawn visual, Cyber Score Card band
+     ============================================================ */
+  .h2-title,
+  .story-title {
+    text-wrap: balance;
+  }
+
+  .hero-checks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 26px 0 0;
+  }
+
+  .hero-checks li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .check-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--brand-blue-tint);
+    color: var(--brand-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .check-badge svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .inline-link {
+    color: var(--brand-blue);
+    font-weight: 600;
+    border-bottom: 1.5px solid rgba(58, 83, 155, 0.4);
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .inline-link:hover,
+  .inline-link:focus,
+  .inline-link:focus-visible,
+  .inline-link:active {
+    color: var(--brand-blue-hover) !important;
+    border-color: var(--brand-blue-hover);
+  }
+
+  .story-lead-in {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 0 0 14px;
+  }
+
+  .story-checks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 0 24px;
+  }
+
+  .story-checks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--slate);
+  }
+
+  .story-checks .check-badge {
+    margin-top: 1px;
+  }
+
+  .story-text-col .btn-group {
+    margin: 4px 0 0;
+  }
+
+  .story-image-card.is-art {
+    background: var(--brand-blue-subtle);
+  }
+
+  .story-image-card.is-art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* The Cyber Score Card call to action under the scope grid */
+  .score-cta {
+    margin-top: clamp(28px, 4vw, 40px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(20px, 3vw, 40px);
+    padding: clamp(24px, 3.4vw, 36px) clamp(24px, 4vw, 44px);
+    background: var(--brand-blue-tint);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .score-cta-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+    margin: 0 0 8px;
+  }
+
+  .score-cta-text p:not(.score-cta-title) {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+
+  .score-cta .btn {
+    flex-shrink: 0;
+  }
+
+  .cta-banner-left .btn-group {
+    margin: 0;
+  }
+
+  @media (max-width: 820px) {
+    .score-cta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  /* ============================================================
+     CYBER SCORE CARD POPUP (in the page, GHL form inside)
+     The script moves the overlay to the end of the document so no page wrapper can trap it.
+     ============================================================ */
+  html.csc-lock,
+  html.csc-lock body {
+    overflow: hidden;
+  }
+
+  .csc-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(19, 21, 44, 0.68);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .csc-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .csc-modal {
+    position: relative;
+    display: flex;
+    width: 100%;
+    max-width: 940px;
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 28px 70px -12px rgba(19, 21, 44, 0.45), 0 12px 28px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    transform: translateY(18px) scale(0.97);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    font-family: var(--font);
+  }
+
+  .csc-overlay.is-open .csc-modal {
+    transform: none;
+  }
+
+  .csc-scroll {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-auto-rows: max-content;
+    width: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .csc-aside {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(32px, 4vw, 48px) clamp(26px, 3.4vw, 40px);
+    background: var(--brand-gradient);
+    color: #FFFFFF;
+  }
+
+  .csc-aside::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.22) 0%, transparent 42%),
+      radial-gradient(circle at 90% 92%, rgba(212, 63, 141, 0.38) 0%, transparent 55%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0.1) 100%);
+    pointer-events: none;
+  }
+
+  .csc-aside-shield {
+    position: absolute;
+    right: -36px;
+    bottom: -32px;
+    width: 200px;
+    height: 200px;
+    color: rgba(255, 255, 255, 0.11);
+    pointer-events: none;
+  }
+
+  .csc-aside>*:not(.csc-aside-shield) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .csc-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .csc-eyebrow .eyebrow-dot {
+    background-color: #FFFFFF;
+  }
+
+  .csc-title {
+    margin: 0 0 14px;
+    font-size: clamp(1.55rem, 1.2rem + 1vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+  }
+
+  .csc-lead {
+    margin: 0 0 24px;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .csc-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .csc-points li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .csc-point-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .csc-point-icon svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .csc-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: clamp(28px, 3.4vw, 40px);
+    background: var(--bg-white);
+  }
+
+  .csc-frame {
+    position: relative;
+    min-height: 420px;
+  }
+
+  .csc-frame iframe {
+    display: block;
+    width: 100%;
+    min-height: 420px;
+    border: 0;
+    border-radius: 8px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .csc-frame.is-ready iframe {
+    opacity: 1;
+  }
+
+  .csc-skeleton {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 8px 4px;
+  }
+
+  .csc-skeleton span {
+    display: block;
+    height: 44px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, #E7EBF4 25%, #F4F6FB 50%, #E7EBF4 75%);
+    background-size: 200% 100%;
+    animation: csc-shimmer 1.4s linear infinite;
+  }
+
+  .csc-skeleton span:last-child {
+    height: 48px;
+    margin-top: 6px;
+  }
+
+  .csc-frame.is-ready .csc-skeleton {
+    display: none;
+  }
+
+  @keyframes csc-shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  .csc-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 5;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--navy);
+    cursor: pointer;
+    box-shadow: var(--shadow-subtle);
+    transition: transform 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .csc-close svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .csc-close:hover,
+  .csc-close:focus-visible,
+  .csc-close:active {
+    color: var(--brand-coral) !important;
+    transform: rotate(90deg) scale(1.06);
+    box-shadow: 0 4px 12px rgba(30, 33, 64, 0.16);
+  }
+
+  .csc-close:focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 2px;
+  }
+
+  .csc-noscript {
+    font-size: 0.95rem;
+    color: var(--slate);
+  }
+
+  @media (max-width: 820px) {
+    .csc-modal {
+      max-width: 520px;
+    }
+
+    .csc-scroll {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .csc-aside {
+      padding: 28px 64px 24px 24px;
+    }
+
+    .csc-lead {
+      margin-bottom: 0;
+    }
+
+    .csc-points,
+    .csc-aside-shield {
+      display: none;
+    }
+
+    .csc-main {
+      padding: 22px 18px 26px;
+    }
+
+    .csc-close {
+      top: 12px;
+      right: 12px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .csc-lead {
+      display: none;
+    }
+
+    .csc-title {
+      margin-bottom: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .csc-overlay,
+    .csc-modal,
+    .csc-close,
+    .csc-frame iframe {
+      transition: none;
+    }
+
+    .csc-skeleton span {
+      animation: none;
+    }
+  }
 </style>
 
 <!-- ============================================================
@@ -871,7 +1339,7 @@
   <div class="page-title-banner-mesh" aria-hidden="true"></div>
   <div class="container page-title-inner">
     <h1 class="page-banner-h1">Cybersecurity &amp; Email Backup</h1>
-    <p class="page-banner-sub">(Ongoing Protection for Your Business Email)</p>
+    <p class="page-banner-sub">(Ongoing Protection for Your Brand, Email &amp; Online Reputation)</p>
   </div>
 </section>
 
@@ -886,25 +1354,48 @@
       <div class="hero-left">
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          Ongoing Protection
+          New Service Offering
         </div>
 
-        <h2 class="h2-title">Keep your business email protected and backed up.</h2>
+        <h2 class="h2-title">Protect Your Website &amp; Email With Our Cybersecurity Services</h2>
 
         <p class="lead-text">
-          Ongoing cybersecurity monitoring helps keep your business email accounts safe, and email backup and
-          recovery gives you a copy to fall back on. Not sure where you stand? We can start with a free Cyber
-          Score Card diagnostic.
+          We're rolling out a brand new cybersecurity service to better serve our clients. It helps you stay ahead of
+          threats like phishing, impersonation, and data leaks, without adding more to your workload.
         </p>
 
+        <ul class="hero-checks">
+          <li>
+            <span class="check-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg></span>
+            Continuous email security
+          </li>
+          <li>
+            <span class="check-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg></span>
+            Dark web checks for leaked passwords
+          </li>
+          <li>
+            <span class="check-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg></span>
+            Simple steps to reduce your risk fast
+          </li>
+        </ul>
+
         <div class="btn-group">
-          <a href="/book-a-free-consultation/" class="btn btn-primary">Book a Free
-            Consultation</a>
+          <button type="button" class="btn btn-primary" data-score-card-open aria-haspopup="dialog">Get My Free Cyber
+            Score Card</button>
           <a href="#pricing" class="btn btn-outline">View Pricing &amp; Plans</a>
         </div>
       </div>
 
-      <!-- Hero Visual Mockup -->
+      <!-- Hero Visual -->
       <div class="hero-visual-wrap">
         <div class="hero-image-card">
           <img src="/wp-content/uploads/2026/11/people-woman-coding-monitors.webp"
@@ -974,76 +1465,61 @@
 </script>
 
 <!-- ============================================================
-     PRICING SECTION
+     WHAT YOU'LL SEE IN YOUR CYBER SCORE CARD (SCOPE GRID)
      ============================================================ -->
-<section class="pricing-section" id="pricing">
+<section class="section-space process-section" id="score-card" aria-label="What is in your Cyber Score Card">
   <div class="container">
 
     <div class="section-header">
       <div class="eyebrow">
         <span class="eyebrow-dot"></span>
-        Pricing
+        What's Inside
       </div>
-      <h2 class="h2-title">Choose the protection that fits your business.</h2>
-      <p class="lead-text">Compare the options below, or book a free consultation and we'll help you decide.</p>
-    </div>
-
-    <div class="pricing-outer-container">
-      [sbs_pricing_cards ids="21,130-1,131" popular="21" title="Cybersecurity & Email Backup"]
-    </div>
-
-    <p class="section-note">Looking for more ways to grow your business? Explore
-      <a class="related-link" href="/email-setup-migration-services-gws-ms365/">Email Setup &amp; Migration</a> and
-      <a class="related-link" href="/website-care/">Website Care</a>.
-    </p>
-
-  </div>
-</section>
-
-<!-- ============================================================
-     HOW IT WORKS (SCOPE GRID)
-     ============================================================ -->
-<section class="section-space process-section" aria-label="What it covers">
-  <div class="container">
-
-    <div class="section-header">
-      <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        What It Covers
-      </div>
-      <h2 class="h2-title">Protection for the email your business runs on.</h2>
-      <p class="lead-text">The essentials of keeping business email safe and recoverable.</p>
+      <h2 class="h2-title">What You'll See in Your Cyber Score Card</h2>
+      <p class="lead-text">Your Cyber Score Card scans key areas of your digital footprint and highlights where you're
+        strong and where you're exposed.</p>
     </div>
 
     <div class="scope-grid">
 
       <div class="scope-card">
         <div class="scope-num">1</div>
-        <h3 class="scope-title">Email Monitoring</h3>
-        <p class="scope-desc">Cybersecurity monitoring that keeps watch over your email accounts.</p>
+        <h3 class="scope-title">Dark Web Exposure</h3>
+        <p class="scope-desc">Find out whether your email accounts or passwords have been leaked on the dark web.</p>
       </div>
 
       <div class="scope-card">
         <div class="scope-num">2</div>
-        <h3 class="scope-title">Backup &amp; Recovery</h3>
-        <p class="scope-desc">Your email is backed up, so it can be recovered if something goes wrong.</p>
+        <h3 class="scope-title">Email &amp; Domain Security</h3>
+        <p class="scope-desc">See if your website and emails have the right security settings to block impersonation
+          and phishing attempts.</p>
       </div>
 
       <div class="scope-card">
         <div class="scope-num">3</div>
-        <h3 class="scope-title">Room to Grow</h3>
-        <p class="scope-desc">Add more email accounts to your protection as your team grows.</p>
+        <h3 class="scope-title">Immediate Risk-Reduction Steps</h3>
+        <p class="scope-desc">Get simple, practical actions you can take right away to significantly lower your risk.
+        </p>
       </div>
 
       <div class="scope-card">
         <div class="scope-num">4</div>
-        <h3 class="scope-title">A Place to Start</h3>
-        <p class="scope-desc">A free Cyber Score Card diagnostic shows where your business stands today.</p>
+        <h3 class="scope-title">Your Personalized Report</h3>
+        <p class="scope-desc">Everything comes together in one concise report, sent to your email.</p>
       </div>
 
     </div>
 
-    <p class="section-note">Every business uses email differently. Ask us during your free consultation how this fits yours.</p>
+    <div class="score-cta">
+      <div class="score-cta-text">
+        <p class="score-cta-title">Most business owners are surprised by what these reports uncover.</p>
+        <p>We often identify small issues that, once fixed, can make a huge difference in protecting your data and
+          reputation. Curious how your business stacks up? Just fill out this short form, and we'll send you a report
+          with our findings.</p>
+      </div>
+      <button type="button" class="btn btn-primary" data-score-card-open aria-haspopup="dialog">Get My Free Cyber Score
+        Card</button>
+    </div>
 
   </div>
 </section>
@@ -1058,20 +1534,15 @@
       <div class="story-text-col">
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          Know Where You Stand
+          Our Partnership
         </div>
-        <h2 class="story-title">See where your business stands on security.</h2>
+        <h2 class="story-title">Powered by Our Partnership With Advantage IT Consulting</h2>
         <p class="story-desc">
-          Through our partnership with <a href="https://advantageitconsulting.com/" target="_blank" rel="noopener noreferrer"
-            style="color: var(--brand-blue); font-weight: 600; border-bottom: 1.5px solid rgba(58,83,155,0.4);">Advantage IT</a>, we can run a free Cyber Score Card diagnostic, a clear starting point before you choose an option.
+          We've recently partnered with <a class="inline-link" href="https://advantageitconsulting.com/" target="_blank"
+            rel="noopener noreferrer">Advantage IT</a> to help business owners like you better understand their
+          cybersecurity exposure. As part of this collaboration, we have developed a Cyber Score Card: a concise report
+          that shows how secure your business really is online.
         </p>
-        <div class="btn-group">
-          [sg_popup id="14928" event="click"]<button class="btn btn-primary">Get My Free Cyber Scorecard</button>[/sg_popup]
-        </div>
-        <a href="#pricing" class="story-link">View pricing<svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14M13 5l7 7-7 7" />
-          </svg></a>
       </div>
       <div class="story-visual-col">
         <div class="story-image-card">
@@ -1085,21 +1556,139 @@
       <div class="story-text-col">
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          Protected and Recoverable
+          Why It Matters
         </div>
-        <h2 class="story-title">Email that stays protected, and can be recovered.</h2>
+        <h2 class="story-title">Why Invest in Cybersecurity for Your Online Presence?</h2>
         <p class="story-desc">
-          Monitoring helps keep your accounts protected, while backup and recovery helps you get your email back if something goes wrong.
+          Cyber threats are no longer just a &ldquo;big company&rdquo; problem. Small and mid-sized businesses are
+          targeted every day because attackers know that people rely heavily on email but lack proper security
+          settings.
         </p>
-        <a href="#pricing" class="story-link">View pricing<svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14M13 5l7 7-7 7" />
-          </svg></a>
+        <p class="story-lead-in">This essential cybersecurity service is designed to:</p>
+        <ul class="story-checks">
+          <li>
+            <span class="check-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg></span>
+            <span>Continuously monitor and harden your website and email security</span>
+          </li>
+          <li>
+            <span class="check-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg></span>
+            <span>Alert you to potential issues before they become emergencies</span>
+          </li>
+          <li>
+            <span class="check-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg></span>
+            <span>Give you a clear, ongoing picture of your risk level</span>
+          </li>
+        </ul>
+        <p class="story-desc">This gives you a more complete, proactive defense for your online presence.</p>
       </div>
       <div class="story-visual-col">
         <div class="story-image-card">
           <img src="/wp-content/uploads/2026/09/cyber-security-hero-1.webp"
             alt="Cybersecurity monitoring dashboard with email security and threat detection" width="520" height="390" />
+        </div>
+      </div>
+    </div>
+
+    <div class="story-row">
+      <div class="story-text-col">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          Take the First Step
+        </div>
+        <h2 class="story-title">Lock Your Digital Doors Before There's a Problem</h2>
+        <p class="story-desc">
+          You wouldn't leave your office unlocked overnight. Your email deserves the same level of protection.
+        </p>
+        <p class="story-lead-in">With our cybersecurity service and your free Cyber Score Card, you'll finally have:</p>
+        <ul class="story-checks">
+          <li>
+            <span class="check-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg></span>
+            <span>Clarity on your current cybersecurity exposure</span>
+          </li>
+          <li>
+            <span class="check-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg></span>
+            <span>Expert guidance on what to fix first</span>
+          </li>
+          <li>
+            <span class="check-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg></span>
+            <span>Ongoing protection that grows with your business</span>
+          </li>
+        </ul>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" data-score-card-open aria-haspopup="dialog">Start with a Free
+            Cyber Score Card</button>
+        </div>
+      </div>
+      <div class="story-visual-col">
+        <div class="story-image-card is-art">
+          <svg viewBox="0 0 520 390" xmlns="http://www.w3.org/2000/svg" role="img"
+            aria-label="Illustration of a padlock inside a shield, surrounded by email, scan and approval icons">
+            <defs>
+              <linearGradient id="cscArtShield" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0250c5" />
+                <stop offset="100%" stop-color="#d43f8d" />
+              </linearGradient>
+              <linearGradient id="cscArtGlow" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#EEF2FA" />
+                <stop offset="100%" stop-color="#FCEFE5" />
+              </linearGradient>
+            </defs>
+            <rect width="520" height="390" fill="url(#cscArtGlow)" />
+            <circle cx="260" cy="195" r="176" fill="none" stroke="#DCE2EE" stroke-width="2" stroke-dasharray="4 10" />
+            <circle cx="260" cy="195" r="132" fill="#FFFFFF" fill-opacity="0.55" stroke="#DCE2EE" stroke-width="2" />
+            <path d="M260 92 L346 124 V198 C346 250 309 286 260 306 C211 286 174 250 174 198 V124 Z"
+              fill="#1E2140" fill-opacity="0.12" transform="translate(0 8)" />
+            <path d="M260 92 L346 124 V198 C346 250 309 286 260 306 C211 286 174 250 174 198 V124 Z"
+              fill="url(#cscArtShield)" />
+            <path d="M260 112 L330 138 V198 C330 240 300 270 260 288 C220 270 190 240 190 198 V138 Z" fill="none"
+              stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" />
+            <path d="M240 186 v-14 a20 20 0 0 1 40 0 v14" fill="none" stroke="#FFFFFF" stroke-width="9"
+              stroke-linecap="round" />
+            <rect x="228" y="184" width="64" height="52" rx="10" fill="#FFFFFF" />
+            <circle cx="260" cy="206" r="7" fill="#3A539B" />
+            <path d="M260 210 v12" stroke="#3A539B" stroke-width="5" stroke-linecap="round" />
+
+            <g transform="translate(96 140)">
+              <circle r="31" fill="#1E2140" fill-opacity="0.1" transform="translate(0 5)" />
+              <circle r="31" fill="#FFFFFF" stroke="#DCE2EE" stroke-width="2" />
+              <rect x="-13" y="-9" width="26" height="18" rx="3" fill="none" stroke="#3A539B" stroke-width="2.5" />
+              <path d="M-13 -6 L0 3 L13 -6" fill="none" stroke="#3A539B" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </g>
+
+            <g transform="translate(428 118)">
+              <circle r="31" fill="#1E2140" fill-opacity="0.1" transform="translate(0 5)" />
+              <circle r="31" fill="#FFFFFF" stroke="#DCE2EE" stroke-width="2" />
+              <circle r="13" fill="#E6F4EA" />
+              <path d="M-7 0 L-2 5 L8 -6" fill="none" stroke="#1E8E3E" stroke-width="3.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </g>
+
+            <g transform="translate(410 300)">
+              <circle r="31" fill="#1E2140" fill-opacity="0.1" transform="translate(0 5)" />
+              <circle r="31" fill="#FFFFFF" stroke="#DCE2EE" stroke-width="2" />
+              <circle cx="-3" cy="-3" r="10" fill="none" stroke="#ea4e5f" stroke-width="3" />
+              <path d="M5 5 L13 13" stroke="#ea4e5f" stroke-width="3.5" stroke-linecap="round" />
+            </g>
+          </svg>
         </div>
       </div>
     </div>
@@ -1119,28 +1708,38 @@
         Common Questions
       </div>
       <h2 class="h2-title">Frequently Asked Questions</h2>
-      <p class="lead-text">Quick answers about cybersecurity and email backup.</p>
+      <p class="lead-text">Quick answers about the Cyber Score Card and our cybersecurity service.</p>
     </div>
 
     <div class="faq-wrap">
 
       <details class="faq-item">
         <summary class="faq-question">
-          <span>What does cybersecurity and email protection cover?</span>
+          <span>What is a Cyber Score Card?</span>
           <span class="faq-icon">+</span>
         </summary>
         <div class="faq-answer">
-          Ongoing cybersecurity monitoring for your email accounts, along with email backup and recovery, to help keep your business protected.
+          A concise report that scans key areas of your digital footprint, such as dark web exposure and email and domain security, and shows where you are strong and where you are exposed.
         </div>
       </details>
 
       <details class="faq-item">
         <summary class="faq-question">
-          <span>Can I see where my business stands on security first?</span>
+          <span>What do I need to request one?</span>
           <span class="faq-icon">+</span>
         </summary>
         <div class="faq-answer">
-          Yes. We can run a free Cyber Score Card diagnostic so you can see where your business stands.
+          Just a short form with your name, company, website address, email, and phone number. We then send your personalized report to your email.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span>What does the cybersecurity service cover?</span>
+          <span class="faq-icon">+</span>
+        </summary>
+        <div class="faq-answer">
+          Continuous email security, dark web checks for leaked passwords, and simple steps to reduce your risk, along with email backup and recovery.
         </div>
       </details>
 
@@ -1156,25 +1755,43 @@
 
       <details class="faq-item">
         <summary class="faq-question">
-          <span>Can you help set up or move my email first?</span>
+          <span>What happens to the information I submit?</span>
           <span class="faq-icon">+</span>
         </summary>
         <div class="faq-answer">
-          Yes. We also offer email setup and migration for Google Workspace and Microsoft 365.
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-question">
-          <span>How do I get started?</span>
-          <span class="faq-icon">+</span>
-        </summary>
-        <div class="faq-answer">
-          Start with the free Cyber Score Card or book a free consultation, and we will help you choose the right option.
+          We use it to prepare your report. Your privacy matters to us, and we will not sell your information.
         </div>
       </details>
 
     </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     PRICING SECTION
+     ============================================================ -->
+<section class="pricing-section" id="pricing">
+  <div class="container">
+
+    <div class="section-header">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        Pricing
+      </div>
+      <h2 class="h2-title">Cybersecurity Service Pricing</h2>
+      <p class="lead-text">This service layers proactive cybersecurity on top of your existing website and marketing
+        services for a stronger, more secure online presence.</p>
+    </div>
+
+    <div class="pricing-outer-container">
+      [sbs_pricing_cards ids="21,130-1,131" popular="21" title="Cybersecurity & Email Backup"]
+    </div>
+
+    <p class="section-note">Looking for more ways to grow your business? Explore
+      <a class="related-link" href="/email-setup-migration-services-gws-ms365/">Email Setup &amp; Migration</a> and
+      <a class="related-link" href="/website-care/">Website Care</a>.
+    </p>
 
   </div>
 </section>
@@ -1195,8 +1812,11 @@
         <p>
           Book a free consultation and we'll help you choose the right protection for your email accounts.
         </p>
-        <a href="/book-a-free-consultation/" class="btn btn-primary">Book a Free
-          Consultation</a>
+        <div class="btn-group">
+          <a href="/book-a-free-consultation/" class="btn btn-primary">Book a Free Consultation</a>
+          <button type="button" class="btn btn-outline" data-score-card-open aria-haspopup="dialog">Get My Free Cyber
+            Score Card</button>
+        </div>
       </div>
 
       <div class="prep-card-right">
@@ -1212,7 +1832,7 @@
           </li>
           <li>
             <span class="prep-list-num">3</span>
-            <span>Whether you would like the free Cyber Score Card first</span>
+            <span>Your website address, so we can run your Cyber Score Card</span>
           </li>
           <li>
             <span class="prep-list-num">4</span>
@@ -1224,3 +1844,167 @@
     </div>
   </div>
 </section>
+
+<!-- ============================================================
+     CYBER SCORE CARD POPUP
+     Opened by every button with data-score-card-open (and by the address ending #cyber-score-card).
+     The GHL form is the embed code for the form "Cyber Score Card Request": same iframe attributes, but the
+     address sits in data-src and the script sets it (and loads GHL's form_embed.js) the first time the popup opens.
+     ============================================================ -->
+<div class="csc-overlay" id="cscOverlay" role="dialog" aria-modal="true" aria-labelledby="cscTitle">
+  <div class="csc-modal">
+    <button type="button" class="csc-close" id="cscClose" aria-label="Close dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <div class="csc-scroll">
+
+      <aside class="csc-aside">
+        <svg class="csc-aside-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2.5l8 3v6.2c0 4.6-3.2 8.2-8 9.8-4.8-1.6-8-5.2-8-9.8V5.5l8-3z" />
+          <path d="M8.2 12.2l2.6 2.6 5-5.2" />
+        </svg>
+        <div class="csc-eyebrow"><span class="eyebrow-dot"></span>Free Cyber Score Card</div>
+        <p class="csc-title" id="cscTitle">See how secure your business really is online.</p>
+        <p class="csc-lead">Tell us a little about your business and we'll send your personalized report to your email.
+          It's a quick, eye-opening way to make sure your digital doors are truly locked.</p>
+        <ul class="csc-points">
+          <li>
+            <span class="csc-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg></span>
+            Dark web exposure
+          </li>
+          <li>
+            <span class="csc-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" />
+              </svg></span>
+            Email &amp; domain security
+          </li>
+          <li>
+            <span class="csc-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                <path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z" />
+                <path d="M8.5 12l2.5 2.5 4.5-5" />
+              </svg></span>
+            Immediate risk-reduction steps
+          </li>
+        </ul>
+      </aside>
+
+      <div class="csc-main">
+        <div class="csc-frame" id="cscFrame">
+          <div class="csc-skeleton" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <iframe data-src="https://profile.sitesbysara.com/widget/form/uCqzpOTmnyeKmz7ZOaxA"
+            style="width:100%;height:100%;border:none;border-radius:8px" id="inline-uCqzpOTmnyeKmz7ZOaxA"
+            data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value=""
+            data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate"
+            data-deactivation-value="" data-form-name="Cyber Score Card Request" data-height="undefined"
+            data-layout-iframe-id="inline-uCqzpOTmnyeKmz7ZOaxA" data-form-id="uCqzpOTmnyeKmz7ZOaxA"
+            data-cookie-consent="true" data-cookie-consent-provider="auto" title="Cyber Score Card Request"></iframe>
+        </div>
+        <noscript>
+          <p class="csc-noscript">Turn on JavaScript to request your Cyber Score Card, or <a class="inline-link"
+              href="/book-a-free-consultation/">book a free consultation</a> instead.</p>
+        </noscript>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var overlay = document.getElementById('cscOverlay');
+    if (!overlay) return;
+    document.body.appendChild(overlay);
+
+    var box = document.getElementById('cscFrame');
+    var frame = box.querySelector('iframe');
+    var closeBtn = document.getElementById('cscClose');
+    var FORM_SCRIPT = 'https://profile.sitesbysara.com/js/form_embed.js';
+    var HASH = '#cyber-score-card';
+    var formStarted = false;
+    var lastFocus = null;
+
+    function setFormSource() {
+      if (frame.getAttribute('src')) return;
+      frame.addEventListener('load', function () { box.classList.add('is-ready'); });
+      frame.setAttribute('src', frame.getAttribute('data-src'));
+    }
+
+    function startForm() {
+      if (formStarted) return;
+      formStarted = true;
+      var s = document.createElement('script');
+      s.src = FORM_SCRIPT;
+      s.async = true;
+      s.setAttribute('data-no-optimize', '1');
+      s.setAttribute('data-no-defer', '1');
+      s.onload = setFormSource;
+      s.onerror = setFormSource;
+      document.body.appendChild(s);
+    }
+
+    function openModal() {
+      if (overlay.classList.contains('is-open')) return;
+      lastFocus = document.activeElement;
+      startForm();
+      var gap = window.innerWidth - document.documentElement.clientWidth;
+      if (gap > 0) document.body.style.paddingRight = gap + 'px';
+      document.documentElement.classList.add('csc-lock');
+      overlay.classList.add('is-open');
+      window.setTimeout(function () { closeBtn.focus(); }, 40);
+    }
+
+    function closeModal() {
+      if (!overlay.classList.contains('is-open')) return;
+      overlay.classList.remove('is-open');
+      document.documentElement.classList.remove('csc-lock');
+      document.body.style.paddingRight = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      if (window.location.hash === HASH && window.history.replaceState) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+
+    function isTrigger(el) {
+      return el && el.closest && el.closest('[data-score-card-open]');
+    }
+
+    document.addEventListener('click', function (e) {
+      if (isTrigger(e.target)) {
+        e.preventDefault();
+        openModal();
+      }
+    });
+    ['pointerover', 'touchstart', 'focusin'].forEach(function (name) {
+      document.addEventListener(name, function (e) { if (isTrigger(e.target)) startForm(); }, { passive: true });
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeModal();
+    });
+    overlay.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      if (e.shiftKey && document.activeElement === closeBtn) {
+        e.preventDefault();
+        frame.focus();
+      } else if (!e.shiftKey && document.activeElement === frame) {
+        e.preventDefault();
+        closeBtn.focus();
+      }
+    });
+
+    if (window.location.hash === HASH) openModal();
+    window.addEventListener('hashchange', function () {
+      if (window.location.hash === HASH) openModal();
+    });
+  })();
+</script>

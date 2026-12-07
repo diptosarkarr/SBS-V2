@@ -7,6 +7,8 @@ Rules it enforces (SERVICE-PAGE-GUIDELINES.md section 4, "Pricing"):
   * a page calls its whole category: [sbs_pricing_cards category="<slug>" popular="<id>" title="..."]
   * ids="..." is only for a card outside the page's own category (or on a page with no dedicated category)
   * no stale id (one the order system no longer has) and no unknown category slug
+  * every card in the order system is shown on some page, except the ids in HIDDEN_IDS (quote-only services such as
+    id 73, Custom Web & Mobile App Development); a page that shows a hidden id fails the audit
 """
 from __future__ import annotations
 
@@ -24,8 +26,12 @@ ORDER = "https://order.sitesbysara.com/"
 
 # Pages that keep ids on purpose (page -> why).
 KEEP_IDS = {
-    "custom-web-mobile-apps.html": "its card sits in the shared dev_other category next to the WordPress to HTML items",
     "cybersecurity-email-backup.html": "its three cards sit in the shared dev_other category next to the WordPress to HTML items",
+}
+# Cards that no page may show, on purpose (card id -> why). They are left out of the "no page shows it" check, and the
+# audit fails if a page starts showing one (by ids= or by a whole category).
+HIDDEN_IDS = {
+    "73": "Custom Web & Mobile App Development: quote-only service page, client request 2026-12-08",
 }
 # Pages that split a category into labelled sub-sections (several shortcodes per page).
 SECTIONED = {"pricing.html"}
@@ -119,8 +125,17 @@ def audit(catalog: dict) -> int:
                 print(f"FIX   {name}: {note}")
         elif name not in KEEP_IDS:
             print(f"OK    {name}")
+    for card, why in HIDDEN_IDS.items():
+        if card not in owner:
+            problems += 1
+            print(f"FIX   (site) hidden id {card} is not in the order system any more: drop it from HIDDEN_IDS")
+        elif card in shown_anywhere:
+            problems += 1
+            print(f"FIX   (site) id {card} must stay hidden ({why}) but a page shows its card")
+        else:
+            print(f"INFO  (site) id {card} hidden on purpose: {why}")
     for slug, ids in members.items():  # site-wide: nothing in the order system may be left off every page
-        missing = [card for card in ids if card not in shown_anywhere]
+        missing = [card for card in ids if card not in shown_anywhere and card not in HIDDEN_IDS]
         if missing:
             problems += 1
             print(f"FIX   (site) category '{slug}' has cards no page shows: {missing}")

@@ -25,8 +25,14 @@ SKIP_TAGS = {"style", "script"}
 VOID_TAGS = {"img", "br", "hr", "input", "meta", "link", "source", "path", "circle", "rect", "line", "polyline",
              "polygon", "ellipse", "use", "stop"}
 
-ALLOWED_PHRASES = [r"view pricing\s*&\s*plans", r"the pricing above", r"free consultation", r"book a free",
+ALLOWED_PHRASES = [r"view pricing\s*&\s*plans", r"the pricing (above|below)", r"free consultation", r"book a free",
                    r"free cyber score ?card", r"(microsoft|office|outlook|windows) ?365"]
+
+# Quote-only pages: no pricing section at all (client decision), only Book a Consultation. For these the checker forbids
+# pricing instead of requiring it: no shortcode, no iframe, no #pricing section or link, FAQ before the closing banner.
+NO_PRICING_PAGES = {
+    "custom-web-mobile-apps.html": "client request 2026-12-08: no pricing, Book a Consultation only",
+}
 
 ERROR_PATTERNS = [
     (r"\d", "digit in copy"),
@@ -92,7 +98,7 @@ def plain(markup):
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", markup)).split())
 
 
-def check_structure(src, errors, warns):
+def check_structure(src, errors, warns, page_name=""):
     if re.search(r"<(!doctype|html|head|body|meta|title)\b", src, re.I):
         errors.append("wrapper tag present (<html>/<head>/<body>/<meta>/<title>)")
     if re.search(r"<(header|footer)\b", src, re.I):
@@ -101,21 +107,40 @@ def check_structure(src, errors, warns):
         errors.append("all-services link present")
     if src.count("site-trust-strip") < 2 or 'data-count-to="2007"' not in src:
         errors.append("shared trust strip missing")
-    frames = re.findall(r"<iframe\b[^>]*sbs-pricing-frame[^>]*>", src, re.S)
-    shortcodes = re.findall(r"\[sbs_pricing_cards\b[^\]]*\]", src)
-    if shortcodes:
-        # server-rendered pricing (plugin shortcode) replaces the iframe: one shortcode, no iframe, no resize listener
-        if len(shortcodes) != 1 or frames:
-            errors.append(f"expected exactly 1 [sbs_pricing_cards] shortcode and no pricing iframe, found "
-                          f"{len(shortcodes)} shortcode(s) and {len(frames)} iframe(s)")
-        frames = shortcodes
+    if page_name in NO_PRICING_PAGES:
+        frames = []
+        found = re.findall(r'\[sbs_pricing_cards\b|sbs-pricing-frame|id="pricing"|href="#pricing"|pricing-section', src)
+        if found:
+            errors.append(f"quote-only page must have no pricing ({NO_PRICING_PAGES[page_name]}); found: "
+                          + ", ".join(sorted(set(found))))
+        pos = {name: src.find(f'id="{name}"') for name in ("faq", "consultation")}
+        if min(pos.values()) < 0 or not pos["faq"] < pos["consultation"]:
+            errors.append("quote-only page needs #faq before the closing #consultation banner")
     else:
-        if len(frames) != 1:
-            errors.append(f"expected exactly 1 pricing iframe, found {len(frames)}")
-        if "sbs-pricing-cards" not in src:
-            errors.append("pricing iframe resize listener missing")
-    if not re.search(r'href="#pricing"[^>]*>\s*View Pricing\s*&amp;\s*Plans', src):
-        errors.append('hero button "View Pricing & Plans" -> #pricing missing')
+        frames = re.findall(r"<iframe\b[^>]*sbs-pricing-frame[^>]*>", src, re.S)
+        shortcodes = re.findall(r"\[sbs_pricing_cards\b[^\]]*\]", src)
+        if shortcodes:
+            # server-rendered pricing (plugin shortcode) replaces the iframe: one shortcode, no iframe, no resize listener
+            if len(shortcodes) != 1 or frames:
+                errors.append(f"expected exactly 1 [sbs_pricing_cards] shortcode and no pricing iframe, found "
+                              f"{len(shortcodes)} shortcode(s) and {len(frames)} iframe(s)")
+            frames = shortcodes
+        else:
+            if len(frames) != 1:
+                errors.append(f"expected exactly 1 pricing iframe, found {len(frames)}")
+            if "sbs-pricing-cards" not in src:
+                errors.append("pricing iframe resize listener missing")
+        if not re.search(r'href="#pricing"[^>]*>\s*View Pricing\s*&amp;\s*Plans', src):
+            errors.append('hero button "View Pricing & Plans" -> #pricing missing')
+        # client request 2026-12-08: pricing sits at the bottom, directly above the closing consultation banner
+        pos = {name: src.find(f'id="{name}"') for name in ("faq", "pricing", "consultation")}
+        if min(pos.values()) < 0:
+            errors.append("missing section id (need #faq, #pricing and #consultation)")
+        elif not pos["faq"] < pos["pricing"] < pos["consultation"]:
+            errors.append("section order wrong: #pricing must come after #faq and directly before the closing #consultation banner")
+        elif re.search(r'<section\b[^>]*\bid="consultation"', src) and \
+                len(re.findall(r"<section\b", src[src.find('id="pricing"'):src.find('id="consultation"')])) != 1:
+            errors.append("another section sits between #pricing and the closing #consultation banner")
     if 'class="related-link"' not in src:
         errors.append("no related-service links (class related-link) near the bottom")
     header_re = r'<div class="section-header">(.*?)</h2>(\s*<p class="lead-text")?'
@@ -291,7 +316,7 @@ def main():
 
     src = open(args.page, encoding="utf-8").read().replace("\r\n", "\n")
     errors, warns = [], []
-    frames = check_structure(src, errors, warns)
+    frames = check_structure(src, errors, warns, os.path.basename(args.page))
     check_text(src, errors, warns, [n.strip() for n in args.names.split(",")])
     check_jsonld(src, errors, warns)
     check_layout(src, errors, warns)

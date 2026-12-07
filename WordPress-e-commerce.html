@@ -400,6 +400,75 @@
       transform: translateY(-4px);
     }
 
+    /* Hero picture: a full-page screenshot of a live client store in a browser frame that scrolls on hover.
+       Same recipe as the sample cards on static-sites.html (design.md 5.47 and 5.59). */
+    .hero-image-card.is-browser {
+      width: 100%;
+      max-width: 540px;
+    }
+
+    .sample-chrome {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: #ECEFF4;
+      border-bottom: 1px solid #D9DDE5;
+    }
+
+    .sample-chrome i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #C5CAD3;
+    }
+
+    .sample-url {
+      flex: 1;
+      min-width: 0;
+      margin-left: 10px;
+      padding: 3px 14px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--slate);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sample-viewport {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      container-type: size;
+      background: #FFFFFF;
+    }
+
+    .sample-scroll {
+      display: block;
+      width: 100%;
+      height: auto;
+      transform: translateY(0);
+      transition: transform 1.2s ease;
+    }
+
+    @supports (height: 1cqh) {
+      .hero-image-card:hover .sample-scroll {
+        transform: translateY(calc(-100% + 100cqh));
+        transition: transform 12s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+      }
+    }
+
+    @media (hover: none), (prefers-reduced-motion: reduce) {
+      .hero-image-card:hover .sample-scroll {
+        transform: none;
+        transition: none;
+      }
+    }
+
       /* ============================================================
      TRUST STRIP: identical on every service page and on the homepage
      ============================================================ */
@@ -891,11 +960,14 @@
         </div>
       </div>
 
-      <!-- Hero Visual Mockup -->
+      <!-- Hero Visual Mockup: full-page screenshot of a live WooCommerce store, scrolls on hover -->
       <div class="hero-visual-wrap">
-        <div class="hero-image-card">
-          <img src="/wp-content/uploads/2026/11/client-dt-cosas-home.webp"
-            alt="Homepage of the DT Cosas online store, a WooCommerce site built by Sites by Sara" width="600" height="450" />
+        <div class="hero-image-card is-browser">
+          <div class="sample-chrome" aria-hidden="true"><i></i><i></i><i></i><span class="sample-url">dtcosas.com</span></div>
+          <div class="sample-viewport">
+            <img class="sample-scroll" src="/wp-content/uploads/2026/07/DT-Cosas-scaled.png"
+              alt="Full-page preview of the DT Cosas online store, a WooCommerce site built by Sites by Sara" width="836" height="2560" fetchpriority="high" />
+          </div>
         </div>
       </div>
 
@@ -959,32 +1031,6 @@
     }
   })();
 </script>
-
-<!-- ============================================================
-     PRICING SECTION
-     ============================================================ -->
-<section class="pricing-section" id="pricing">
-  <div class="container">
-
-    <div class="section-header">
-      <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        Pricing
-      </div>
-      <h2 class="h2-title">Choose the store that fits your business.</h2>
-      <p class="lead-text">Compare the options below, or book a free consultation and we'll help you decide.</p>
-    </div>
-
-    <div class="pricing-outer-container">
-      [sbs_pricing_cards category="wordpress_ecommerce" popular="6" title="WooCommerce Stores"]
-    </div>
-
-    <p class="section-note">Looking for more ways to grow your business? Explore
-      <a class="related-link" href="/shopify-ecommerce-store/">Shopify E-Commerce Stores</a> and
-      <a class="related-link" href="/merchant-processing-add-on/">Merchant Processing Add-On</a>.</p>
-
-  </div>
-</section>
 
 <!-- ============================================================
      HOW IT WORKS (SCOPE GRID)
@@ -1204,6 +1250,32 @@
       </details>
 
     </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     PRICING SECTION
+     ============================================================ -->
+<section class="pricing-section" id="pricing">
+  <div class="container">
+
+    <div class="section-header">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        Pricing
+      </div>
+      <h2 class="h2-title">Choose the store that fits your business.</h2>
+      <p class="lead-text">Compare the options below, or book a free consultation and we'll help you decide.</p>
+    </div>
+
+    <div class="pricing-outer-container">
+      [sbs_pricing_cards category="wordpress_ecommerce" popular="6" title="WooCommerce Stores"]
+    </div>
+
+    <p class="section-note">Looking for more ways to grow your business? Explore
+      <a class="related-link" href="/shopify-ecommerce-store/">Shopify E-Commerce Stores</a> and
+      <a class="related-link" href="/merchant-processing-add-on/">Merchant Processing Add-On</a>.</p>
 
   </div>
 </section>

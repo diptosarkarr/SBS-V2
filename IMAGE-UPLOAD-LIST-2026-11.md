@@ -46,7 +46,7 @@ Stock photos must never be described as Sites by Sara staff or clients; the alt 
 | File | Size | Used on | Alt text | Live site |
 |---|---|---|---|---|
 | `client-creations-west-home.webp` | 32 KB | web-development.html | Homepage of the Creations West website, a WordPress site built by Sites by Sara | https://creationswest.com/ |
-| `client-dt-cosas-home.webp` | 69 KB | WordPress-e-commerce.html | Homepage of the DT Cosas online store, a WooCommerce site built by Sites by Sara | https://dtcosas.com/ |
+| `client-dt-cosas-home.webp` | 69 KB | not used any more (it was the WordPress-e-commerce.html hero until 2026-12-08, the hero now uses the portfolio's own picture, see design.md 5.59; no need to upload it) | Homepage of the DT Cosas online store, a WooCommerce site built by Sites by Sara | https://dtcosas.com/ |
 | `client-dt-cosas-products.webp` | 49 KB | WordPress-e-commerce.html | Product section of the DT Cosas online store, a WooCommerce site built by Sites by Sara | https://dtcosas.com/ |
 | `client-eco-moving-utah-home.webp` | 55 KB | simple-site-hosting-bundle.html, static-sites.html | Homepage of the Eco Moving Utah website, a one-page HTML site built by Sites by Sara | https://ecomovingutah.com/ |
 | `client-girlyish-skincare-home.webp` | 30 KB | shopify-ecommerce-store.html | Homepage of the Girlyish Skincare online store, a Shopify store built by Sites by Sara | https://girlyishskincare.com/ |

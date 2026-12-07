@@ -141,7 +141,8 @@ def prune_page_css(page, classes):
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# Standard page body (banner > hero > trust strip > pricing > scope grid > story rows > FAQ > CTA)
+# Standard page body (banner > hero > trust strip > scope grid > story rows > FAQ > pricing > CTA)
+# Pricing sits directly above the closing consultation banner (client request 2026-12-08), never near the top.
 # ---------------------------------------------------------------------------------------------------------------
 import textwrap
 
@@ -287,31 +288,6 @@ def standard_body(cfg, trust, resizer):
 
 {trust}
 {cfg.get('after_trust_html', '')}<!-- ============================================================
-     PRICING SECTION
-     ============================================================ -->
-<section class="pricing-section" id="pricing">
-  <div class="container">
-
-    <div class="section-header">
-      <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        Pricing
-      </div>
-      <h2 class="h2-title">{pr['h2']}</h2>
-      <p class="lead-text">{pricing_lead}</p>
-    </div>
-
-    <div class="pricing-outer-container">
-      {pricing_shortcode(pr['src'])}
-    </div>
-
-    <p class="section-note">Looking for more ways to grow your business? Explore
-      {related}.</p>
-
-  </div>
-</section>
-
-<!-- ============================================================
      HOW IT WORKS (SCOPE GRID)
      ============================================================ -->
 <section class="{cfg.get('scope_class', 'section-space scope-section')}" aria-label="How it works">
@@ -365,6 +341,31 @@ def standard_body(cfg, trust, resizer):
 
 {faq_items_html(cfg['faq'])}
     </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     PRICING SECTION
+     ============================================================ -->
+<section class="pricing-section" id="pricing">
+  <div class="container">
+
+    <div class="section-header">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        Pricing
+      </div>
+      <h2 class="h2-title">{pr['h2']}</h2>
+      <p class="lead-text">{pricing_lead}</p>
+    </div>
+
+    <div class="pricing-outer-container">
+      {pricing_shortcode(pr['src'])}
+    </div>
+
+    <p class="section-note">Looking for more ways to grow your business? Explore
+      {related}.</p>
 
   </div>
 </section>
