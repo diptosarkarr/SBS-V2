@@ -14,17 +14,7 @@
       "@type": "Organization",
       "name": "Sites by Sara"
     },
-    "description": "Custom WordPress website design and development, from theme customization to launch, tailored to your business.",
-    "areaServed": [
-      {
-        "@type": "State",
-        "name": "Utah"
-      },
-      {
-        "@type": "State",
-        "name": "Colorado"
-      }
-    ]
+    "description": "Custom WordPress website design and development, from theme customization to launch, tailored to your business."
   }
 </script>
 <!-- SEO: FAQPage structured data, generated from the same list as the visible FAQ -->
@@ -453,6 +443,11 @@
     box-shadow: var(--shadow-featured);
   }
 
+  .hero-image-card picture {
+    display: block;
+    height: 100%;
+  }
+
   .hero-image-card img {
     width: 100%;
     height: 100%;
@@ -797,9 +792,12 @@
     width: 100%;
     box-sizing: border-box;
     padding: 8px;
+    display: flex;
   }
 
   .testimonial-card-inner {
+    flex: 1 1 auto;
+    min-width: 0;
     background: #FFFFFF;
     border: 1.5px solid var(--border);
     border-radius: var(--radius-xl);
@@ -1236,6 +1234,20 @@
     .slider-controls-wrap {
       margin: 24px 0 10px 0;
     }
+
+    /* twelve dots have to fit between the arrows on a phone */
+    .slider-dots {
+      gap: 5px;
+    }
+
+    .slider-dot {
+      width: 8px;
+      height: 8px;
+    }
+
+    .slider-dot.is-active {
+      width: 22px;
+    }
   }
 
   /* Short supporting line under a section's cards/grid; also used for related-service links */
@@ -1267,96 +1279,6 @@
     color: var(--brand-blue-hover) !important;
   }
 
-  /* Local presence: where we work (SERVICE-PAGE-GUIDELINES.md section 4b) */
-  .local-section {
-    padding: var(--section-gap) 0;
-    background: #FFFFFF;
-  }
-
-  .local-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-    max-width: 860px;
-    margin: 0 auto;
-  }
-
-  .local-card {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    background: var(--bg-light);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-md);
-    padding: 26px 24px;
-    transition: all 0.2s ease;
-  }
-
-  .local-card:hover,
-  .local-card:focus-visible {
-    border-color: var(--brand-blue);
-    box-shadow: var(--shadow-floating);
-    transform: translateY(-3px);
-  }
-
-  .local-card-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: var(--brand-blue-tint);
-    color: var(--brand-blue);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .local-card-icon svg {
-    width: 22px;
-    height: 22px;
-  }
-
-  .local-card-title {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--navy);
-    line-height: 1.3;
-    margin: 0;
-  }
-
-  .local-card-desc {
-    font-size: 0.95rem;
-    color: var(--slate);
-    line-height: 1.6;
-    margin: 0;
-    flex-grow: 1;
-  }
-
-  .local-card-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--brand-blue);
-  }
-
-  .local-card-link svg {
-    width: 15px;
-    height: 15px;
-    transition: transform 0.2s ease;
-  }
-
-  .local-card:hover .local-card-link svg {
-    transform: translateX(3px);
-  }
-
-  @media (max-width: 640px) {
-    .local-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
   /* Pricing cards: 2 columns on desktop, 1 on phones. The pricing plugin sets the same layout; this rule keeps it
      whichever plugin version is installed (the order system's own stylesheet is 4 columns). */
   .pricing-outer-container .pc-grid,
@@ -1379,7 +1301,7 @@
   <div class="page-title-banner-mesh" aria-hidden="true"></div>
   <div class="container page-title-inner">
     <h1 class="page-banner-h1">Custom WordPress Website Design &amp; Development</h1>
-    <p class="page-banner-sub">(Tailored WordPress Solutions for Ambitious Brands)</p>
+    <p class="page-banner-sub">(Tailored WordPress Solutions for Your Business)</p>
   </div>
 </section>
 
@@ -1413,15 +1335,18 @@
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
           </a>
-          <a href="#pricing" class="btn btn-outline">View Pricing &amp; Plans</a>
+          <a href="#portfolio" class="btn btn-outline">View Our Portfolio</a>
         </div>
       </div>
 
       <!-- Hero Visual Mockup -->
       <div class="hero-visual-wrap">
         <div class="hero-image-card">
-          <img src="/wp-content/uploads/2026/11/client-creations-west-home.webp"
-            alt="Homepage of the Creations West website, a WordPress site built by Sites by Sara" width="600" height="450" loading="eager">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="/wp-content/uploads/2026/11/client-creations-west-home.webp">
+            <img src="/wp-content/uploads/2026/11/client-creations-west-hero.gif"
+              alt="Short tour of the Creations West website, a WordPress site built by Sites by Sara: the homepage, then the stock home designs page filtered by type, style and square footage" width="600" height="450" loading="eager">
+          </picture>
         </div>
       </div>
 
@@ -1828,62 +1753,8 @@
       <div class="slider-viewport" aria-live="polite">
         <div class="slider-track" id="testimonialTrack">
 
-          <!-- Slide 1: Karen Van Hoesen -->
-          <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
-            <div class="testimonial-card-inner">
-              <svg class="testimonial-quote-icon" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-8.983z" />
-              </svg>
-              <div>
-                <div class="testimonial-stars" aria-label="5 out of 5 stars rating">
-                  <svg viewBox="0 0 20 20">
-                    <path
-                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
-                    </path>
-                  </svg>
-                  <svg viewBox="0 0 20 20">
-                    <path
-                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
-                    </path>
-                  </svg>
-                  <svg viewBox="0 0 20 20">
-                    <path
-                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
-                    </path>
-                  </svg>
-                  <svg viewBox="0 0 20 20">
-                    <path
-                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
-                    </path>
-                  </svg>
-                  <svg viewBox="0 0 20 20">
-                    <path
-                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
-                    </path>
-                  </svg>
-                </div>
-                <p class="testimonial-quote-text">
-                  “Our non-profit has been exceptionally pleased with Sites by Sara's Peace of Mind plan for our
-                  website.
-                  Whenever we've had outages or issues, they've been right there immediately and have fixed us up for
-                  far less
-                  than it would have cost us if we had to hire her per incident. We love the Peace of Mind plan.”
-                </p>
-              </div>
-              <div class="testimonial-author-row">
-                <img class="testimonial-avatar" src="/wp-content/uploads/2020/06/karen.png"
-                  alt="Karen Van Hoesen, Gilmer Arts" loading="lazy">
-                <div class="author-info-col">
-                  <div class="author-name">Karen Van Hoesen</div>
-                  <div class="author-company">Gilmer Arts</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Slide 2: Harry Keshet -->
-          <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+          <!-- Slide 1: Harry Keshet -->
+          <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="1 of 12">
             <div class="testimonial-card-inner">
               <svg class="testimonial-quote-icon" viewBox="0 0 24 24" fill="currentColor">
                 <path
@@ -1936,8 +1807,108 @@
             </div>
           </div>
 
-          <!-- Slide 3: Francine Platt -->
-          <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+          <!-- Slide 2: Alireza L. -->
+          <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="2 of 12">
+            <div class="testimonial-card-inner">
+              <svg class="testimonial-quote-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-8.983z" />
+              </svg>
+              <div>
+                <div class="testimonial-stars" aria-label="5 out of 5 stars rating">
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                </div>
+                <p class="testimonial-quote-text">
+                  “I had the great opportunity to work with Sara and Jocelyn for my business's website. They listened and updated me through the whole way, that the finished product was exactly how I wanted to look and be like. If you are looking for a professional website builder for your business, I cannot recommend Sara and her time enough. Highly recommend them, and will be back for more if I need more websites.”
+                </p>
+              </div>
+              <div class="testimonial-author-row">
+                <img class="testimonial-avatar" src="/wp-content/uploads/2026/10/google-review-alireza-l.webp"
+                  alt="Alireza L., Google review" loading="lazy">
+                <div class="author-info-col">
+                  <div class="author-name">Alireza L.</div>
+                  <div class="author-company">Google review</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3: Chris Hansen -->
+          <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="3 of 12">
+            <div class="testimonial-card-inner">
+              <svg class="testimonial-quote-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-8.983z" />
+              </svg>
+              <div>
+                <div class="testimonial-stars" aria-label="5 out of 5 stars rating">
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                </div>
+                <p class="testimonial-quote-text">
+                  “Sara and her team did our website for our Solar Business and knocked it out of the ballpark. Went above and beyond our expectations in every way. Very easy to work with patient with us as we changed direction a few times. Very pleased customer here....”
+                </p>
+              </div>
+              <div class="testimonial-author-row">
+                <img class="testimonial-avatar" src="/wp-content/uploads/2026/10/google-review-chris-hansen.webp"
+                  alt="Chris Hansen, Google review" loading="lazy">
+                <div class="author-info-col">
+                  <div class="author-name">Chris Hansen</div>
+                  <div class="author-company">Google review</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 4: Francine Platt -->
+          <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="4 of 12">
             <div class="testimonial-card-inner">
               <svg class="testimonial-quote-icon" viewBox="0 0 24 24" fill="currentColor">
                 <path
@@ -1990,8 +1961,108 @@
             </div>
           </div>
 
-          <!-- Slide 4: Wanis Salem -->
-          <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+          <!-- Slide 5: Claire Groll -->
+          <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="5 of 12">
+            <div class="testimonial-card-inner">
+              <svg class="testimonial-quote-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-8.983z" />
+              </svg>
+              <div>
+                <div class="testimonial-stars" aria-label="5 out of 5 stars rating">
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                </div>
+                <p class="testimonial-quote-text">
+                  “Thank you for a great website and taking the time to really make sure I understand everything and get the most out of it! Sara and the team are top notch.”
+                </p>
+              </div>
+              <div class="testimonial-author-row">
+                <img class="testimonial-avatar" src="/wp-content/uploads/2026/10/google-review-claire-groll.webp"
+                  alt="Claire Groll, Google review" loading="lazy">
+                <div class="author-info-col">
+                  <div class="author-name">Claire Groll</div>
+                  <div class="author-company">Google review</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 6: Hannah Anderson -->
+          <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="6 of 12">
+            <div class="testimonial-card-inner">
+              <svg class="testimonial-quote-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-8.983z" />
+              </svg>
+              <div>
+                <div class="testimonial-stars" aria-label="5 out of 5 stars rating">
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                </div>
+                <p class="testimonial-quote-text">
+                  “Sarah is great! Our company used her to re-design our entire website and we are loving it. She made is easy and hassle-free.”
+                </p>
+              </div>
+              <div class="testimonial-author-row">
+                <img class="testimonial-avatar" src="https://i0.wp.com/sitesbysara.com/wp-content/uploads/2020/03/Hannah-Anderson-140x140.jpeg"
+                  alt="Hannah Anderson, Red Leaf Design and Construction" loading="lazy">
+                <div class="author-info-col">
+                  <div class="author-name">Hannah Anderson</div>
+                  <div class="author-company">Red Leaf Design and Construction</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 7: Wanis Salem -->
+          <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="7 of 12">
             <div class="testimonial-card-inner">
               <svg class="testimonial-quote-icon" viewBox="0 0 24 24" fill="currentColor">
                 <path
@@ -2043,6 +2114,256 @@
             </div>
           </div>
 
+          <!-- Slide 8: Cherise R. -->
+          <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="8 of 12">
+            <div class="testimonial-card-inner">
+              <svg class="testimonial-quote-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-8.983z" />
+              </svg>
+              <div>
+                <div class="testimonial-stars" aria-label="5 out of 5 stars rating">
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                </div>
+                <p class="testimonial-quote-text">
+                  “Sara's team of professionals were just that. Competent, patient, responsive &amp; thorough. Being detail oriented, I know I challenged SBS. They delivered a great site in spite of my twists &amp; turns. I've received numerous compliments on my site. Highly recommend SBS.”
+                </p>
+              </div>
+              <div class="testimonial-author-row">
+                <img class="testimonial-avatar" src="/wp-content/uploads/2026/10/google-review-cherise-r.webp"
+                  alt="Cherise R., Google review" loading="lazy">
+                <div class="author-info-col">
+                  <div class="author-name">Cherise R.</div>
+                  <div class="author-company">Google review</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 9: Michael Jaffe -->
+          <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="9 of 12">
+            <div class="testimonial-card-inner">
+              <svg class="testimonial-quote-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-8.983z" />
+              </svg>
+              <div>
+                <div class="testimonial-stars" aria-label="5 out of 5 stars rating">
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                </div>
+                <p class="testimonial-quote-text">
+                  “Sara got my medical website up and running from concept to reality. She was helpful determining content, designed the layout, links, and look. Process was relatively quick and she was prompt in her responses and helpful.”
+                </p>
+              </div>
+              <div class="testimonial-author-row">
+                <img class="testimonial-avatar" src="/wp-content/uploads/2026/10/google-review-michael-jaffe.webp"
+                  alt="Michael Jaffe, Google review" loading="lazy">
+                <div class="author-info-col">
+                  <div class="author-name">Michael Jaffe</div>
+                  <div class="author-company">Google review</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 10: Staci Sprout -->
+          <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="10 of 12">
+            <div class="testimonial-card-inner">
+              <svg class="testimonial-quote-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-8.983z" />
+              </svg>
+              <div>
+                <div class="testimonial-stars" aria-label="5 out of 5 stars rating">
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                </div>
+                <p class="testimonial-quote-text">
+                  “We hired Sites by Sara to help us create a website and logo for our new company, and we love what they came up with! Skilled, clear, and talented - Sara did a great job listening to us and getting us the right questions so we could end up exactly where we'd hoped. I couldn't recommend Sites By Sara more highly, especially for small business owners who want to take it to the next level!”
+                </p>
+              </div>
+              <div class="testimonial-author-row">
+                <img class="testimonial-avatar" src="https://i0.wp.com/sitesbysara.com/wp-content/uploads/2020/03/staci.png?fit=125%2C125"
+                  alt="Staci Sprout, Seattle Recovery Center" loading="lazy">
+                <div class="author-info-col">
+                  <div class="author-name">Staci Sprout</div>
+                  <div class="author-company">Seattle Recovery Center</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 11: Adam McLachlan -->
+          <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="11 of 12">
+            <div class="testimonial-card-inner">
+              <svg class="testimonial-quote-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-8.983z" />
+              </svg>
+              <div>
+                <div class="testimonial-stars" aria-label="5 out of 5 stars rating">
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                </div>
+                <p class="testimonial-quote-text">
+                  “Sara has been helping us rebuild our website from the ground up. She has been awesome! We are so happy we have Sara and her amazing team to help us.”
+                </p>
+              </div>
+              <div class="testimonial-author-row">
+                <img class="testimonial-avatar" src="/wp-content/uploads/2026/10/google-review-adam-mclachlan.webp"
+                  alt="Adam McLachlan, Google review" loading="lazy">
+                <div class="author-info-col">
+                  <div class="author-name">Adam McLachlan</div>
+                  <div class="author-company">Google review</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 12: Jacob Lambros -->
+          <div class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="12 of 12">
+            <div class="testimonial-card-inner">
+              <svg class="testimonial-quote-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-8.983z" />
+              </svg>
+              <div>
+                <div class="testimonial-stars" aria-label="5 out of 5 stars rating">
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                    </path>
+                  </svg>
+                </div>
+                <p class="testimonial-quote-text">
+                  “I run a guitar lessons business and Sites by Sara helped me put a website together to help me find students. They were always very helpful, responsive, and professional. Highly recommended!”
+                </p>
+              </div>
+              <div class="testimonial-author-row">
+                <img class="testimonial-avatar" src="/wp-content/uploads/2026/10/google-review-jacob-lambros.webp"
+                  alt="Jacob Lambros, Google review" loading="lazy">
+                <div class="author-info-col">
+                  <div class="author-name">Jacob Lambros</div>
+                  <div class="author-company">Google review</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -2062,6 +2383,22 @@
             aria-label="Slide 3"></button>
           <button type="button" class="slider-dot" data-index="3" role="tab" aria-selected="false"
             aria-label="Slide 4"></button>
+          <button type="button" class="slider-dot" data-index="4" role="tab" aria-selected="false"
+            aria-label="Slide 5"></button>
+          <button type="button" class="slider-dot" data-index="5" role="tab" aria-selected="false"
+            aria-label="Slide 6"></button>
+          <button type="button" class="slider-dot" data-index="6" role="tab" aria-selected="false"
+            aria-label="Slide 7"></button>
+          <button type="button" class="slider-dot" data-index="7" role="tab" aria-selected="false"
+            aria-label="Slide 8"></button>
+          <button type="button" class="slider-dot" data-index="8" role="tab" aria-selected="false"
+            aria-label="Slide 9"></button>
+          <button type="button" class="slider-dot" data-index="9" role="tab" aria-selected="false"
+            aria-label="Slide 10"></button>
+          <button type="button" class="slider-dot" data-index="10" role="tab" aria-selected="false"
+            aria-label="Slide 11"></button>
+          <button type="button" class="slider-dot" data-index="11" role="tab" aria-selected="false"
+            aria-label="Slide 12"></button>
         </div>
         <button type="button" class="slider-nav-btn" id="nextSlideBtn" aria-label="Next testimonial">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -2217,45 +2554,6 @@
       </details>
 
     </div>
-
-  </div>
-</section>
-
-<!-- ============================================================
-     LOCAL PRESENCE (where we work)
-     ============================================================ -->
-<section class="local-section" aria-label="Where we work">
-  <div class="container">
-
-    <div class="section-header">
-      <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        Local Expertise
-      </div>
-      <h2 class="h2-title">Web Design for Utah and Colorado Businesses</h2>
-      <p class="lead-text">We design and build websites for businesses in Salt Lake City, Utah and Colorado Springs, Colorado, and work with clients across the country.</p>
-    </div>
-
-    <div class="local-grid">
-      <a class="local-card" href="/contact-us/">
-        <span class="local-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-        <h3 class="local-card-title">Salt Lake City, Utah</h3>
-        <p class="local-card-desc">Our Utah team supports businesses across the state.</p>
-        <span class="local-card-link">Contact our Utah office <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-      </a>
-      <a class="local-card" href="/colorado/">
-        <span class="local-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-        <h3 class="local-card-title">Colorado Springs, Colorado</h3>
-        <p class="local-card-desc">Our Colorado office supports businesses across Colorado.</p>
-        <span class="local-card-link">Visit our Colorado page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-      </a>
-    </div>
-
-    <p class="section-note">See local work for
-      <a class="related-link" href="/portfolio/utah-center-for-psychological-services/">Utah Center for Psychological Services</a>,
-      <a class="related-link" href="/portfolio/jfs-utah/">JFS Utah</a> and
-      <a class="related-link" href="/portfolio/cornerstone-exteriors/">Cornerstone Exteriors</a>, or read
-      <a class="related-link" href="/what-our-clients-say/">what local clients say</a>.</p>
 
   </div>
 </section>

@@ -34,6 +34,13 @@ NO_PRICING_PAGES = {
     "custom-web-mobile-apps.html": "client request 2026-12-08: no pricing, Book a Consultation only",
 }
 
+# Pages whose hero outline button is not "View Pricing & Plans -> #pricing" (client decision). Value is
+# (href, label, reason); the button must still exist and its target section must exist on the page.
+HERO_BUTTON_EXCEPTIONS = {
+    "web-development.html": ("#portfolio", "View Our Portfolio",
+                             "client request 2026-12-08 (ClickUp: Edits WordPress Websites page)"),
+}
+
 ERROR_PATTERNS = [
     (r"\d", "digit in copy"),
     (r"\$", "currency symbol"),
@@ -135,7 +142,13 @@ def check_structure(src, errors, warns, page_name=""):
                 errors.append(f"expected exactly 1 pricing iframe, found {len(frames)}")
             if "sbs-pricing-cards" not in src:
                 errors.append("pricing iframe resize listener missing")
-        if not re.search(r'href="#pricing"[^>]*>\s*View Pricing\s*&amp;\s*Plans', src):
+        if page_name in HERO_BUTTON_EXCEPTIONS:
+            href, label, reason = HERO_BUTTON_EXCEPTIONS[page_name]
+            if not re.search(rf'href="{re.escape(href)}"[^>]*>\s*{re.escape(label)}\s*<', src):
+                errors.append(f'hero button "{label}" -> {href} missing ({reason})')
+            elif f'id="{href.lstrip("#")}"' not in src:
+                errors.append(f'hero button target {href} has no matching section id')
+        elif not re.search(r'href="#pricing"[^>]*>\s*View Pricing\s*&amp;\s*Plans', src):
             errors.append('hero button "View Pricing & Plans" -> #pricing missing')
         # client request 2026-12-08: pricing sits at the bottom, directly above the closing consultation banner
         pos = {name: src.find(f'id="{name}"') for name in ("faq", "pricing", "consultation")}
