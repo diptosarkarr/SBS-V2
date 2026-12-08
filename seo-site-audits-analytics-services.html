@@ -631,6 +631,246 @@
   }
 
   /* ============================================================
+     CASE STUDIES (three SEO case studies, each card links to its PDF in the media library)
+     ============================================================ */
+  .case-studies-section {
+    padding: var(--section-gap) 0;
+    background: #FFFFFF;
+  }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .case-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .case-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--brand-blue);
+    transform: translateY(-4px);
+  }
+
+  .case-card:has(.case-download:focus-visible) {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 3px;
+  }
+
+  .case-media {
+    position: relative;
+    padding: 18px;
+    background: linear-gradient(160deg, var(--brand-blue-tint) 0%, var(--brand-peach-tint) 100%);
+    border-bottom: 1px solid var(--border-light);
+    overflow: hidden;
+  }
+
+  .case-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-floating);
+    transition: transform 0.35s ease;
+  }
+
+  .case-card:hover .case-media img {
+    transform: scale(1.025);
+  }
+
+  .case-pdf-badge {
+    position: absolute;
+    right: 30px;
+    bottom: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: var(--radius-pill);
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-subtle);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--brand-coral);
+  }
+
+  .case-pdf-badge svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+
+  .case-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 24px 24px 26px;
+  }
+
+  .case-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brand-coral);
+    margin-bottom: 8px;
+  }
+
+  .case-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .case-text {
+    font-size: 0.93rem;
+    color: var(--slate);
+    line-height: 1.65;
+    margin-bottom: 18px;
+  }
+
+  .case-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .case-stat {
+    background: var(--brand-blue-tint);
+    border-radius: var(--radius-md);
+    padding: 12px 12px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .case-stat-num {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--brand-blue);
+  }
+
+  .case-stat-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--slate);
+    line-height: 1.35;
+  }
+
+  .case-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 0;
+  }
+
+  .case-tags li {
+    margin: 0;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--bg-light);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--slate);
+    line-height: 1.4;
+  }
+
+  .case-download {
+    margin-top: auto;
+    align-self: flex-start;
+    gap: 8px;
+  }
+
+  .case-download svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  /* the whole card is the click target: the button's link stretches over it, so there is one focus stop per card */
+  .case-download::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .case-card:hover .case-download {
+    background-color: var(--brand-peach);
+  }
+
+  @media (max-width: 960px) {
+    .case-grid {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 760px;
+      margin: 0 auto;
+      gap: 24px;
+    }
+
+    .case-card {
+      flex-direction: row;
+    }
+
+    .case-media {
+      flex: 0 0 44%;
+      display: flex;
+      align-items: center;
+      border-bottom: 0;
+      border-right: 1px solid var(--border-light);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .case-card {
+      flex-direction: column;
+    }
+
+    .case-media {
+      flex: none;
+      display: block;
+      border-right: 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .case-body {
+      padding: 22px 20px 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .case-card,
+    .case-media img {
+      transition: none;
+    }
+
+    .case-card:hover,
+    .case-card:hover .case-media img {
+      transform: none;
+    }
+  }
+
+  /* ============================================================
      FAQ SECTION (Clean Modern Accordion)
      ============================================================ */
   .faq-section {
@@ -1213,6 +1453,109 @@
             alt="Website performance audit with a ranked list of priority fixes" width="520" height="390" />
         </div>
       </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     CASE STUDIES (three SEO case studies, each links to its PDF; figures copied word for word from the PDFs)
+     ============================================================ -->
+<section class="case-studies-section" id="case-studies" aria-label="Case Studies">
+  <div class="container">
+
+    <div class="section-header">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        Real Client Results
+      </div>
+      <h2 class="h2-title">SEO Case Studies</h2>
+      <p class="lead-text">Clients report improvements in rankings, organic traffic, and measurable growth after implementing our strategies. Read the full case studies to see how SEO turned into calls and revenue.</p>
+    </div>
+
+    <div class="case-grid">
+
+      <article class="case-card">
+        <div class="case-media">
+          <img src="/wp-content/uploads/2025/06/Atlas-Iron-Metal-Company-Inc-Case-Studies-for-landing-pages-2025-1-1024x724.png"
+            srcset="/wp-content/uploads/2025/06/Atlas-Iron-Metal-Company-Inc-Case-Studies-for-landing-pages-2025-1-768x543.png 768w, /wp-content/uploads/2025/06/Atlas-Iron-Metal-Company-Inc-Case-Studies-for-landing-pages-2025-1-1024x724.png 1024w, /wp-content/uploads/2025/06/Atlas-Iron-Metal-Company-Inc-Case-Studies-for-landing-pages-2025-1-1536x1086.png 1536w, /wp-content/uploads/2025/06/Atlas-Iron-Metal-Company-Inc-Case-Studies-for-landing-pages-2025-1-scaled.png 2560w"
+            sizes="(max-width: 640px) 92vw, (max-width: 960px) 340px, 380px"
+            alt="Atlas Iron &amp; Metal Co. organic and local SEO case study cover: organic traffic increased 1155.07%, from 69 to 866, and 400+ calls from Google Business Profile (GBP)" width="1024" height="724" loading="lazy" decoding="async">
+          <span class="case-pdf-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>PDF</span>
+        </div>
+        <div class="case-body">
+          <div class="case-label">Metal Recycling · Los Angeles, CA</div>
+          <h3 class="case-title">Atlas Iron &amp; Metal Company, Inc.</h3>
+          <p class="case-text">A well-established Los Angeles metal recycler with a strong local reputation but a limited online footprint. The goal was to show up for the right local searches and win more qualified leads.</p>
+          <div class="case-stats">
+          <div class="case-stat"><div class="case-stat-num">1155.07%</div><div class="case-stat-label">increase in organic traffic, from 69 to 866</div></div>
+          <div class="case-stat"><div class="case-stat-num">400+</div><div class="case-stat-label">calls from Google Business Profile</div></div>
+          </div>
+          <ul class="case-tags" aria-label="What we did">
+          <li>Technical SEO</li>
+          <li>On-page content</li>
+          <li>Google Business Profile</li>
+          <li>Link building</li>
+          </ul>
+          <a href="/wp-content/uploads/2025/06/Atlas-Iron-Metal-Company-Inc-Case-Studies-for-landing-pages-2025.pdf" class="btn btn-outline case-download" target="_blank" rel="noopener noreferrer"
+            aria-label="Read the Atlas Iron &amp; Metal Company, Inc. case study (PDF, opens in a new tab)">Read the Case Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </article>
+
+      <article class="case-card">
+        <div class="case-media">
+          <img src="/wp-content/uploads/2025/06/Maven-Mechanics-Case-Studies-for-landing-pages-2025-1-1024x724.png"
+            srcset="/wp-content/uploads/2025/06/Maven-Mechanics-Case-Studies-for-landing-pages-2025-1-768x543.png 768w, /wp-content/uploads/2025/06/Maven-Mechanics-Case-Studies-for-landing-pages-2025-1-1024x724.png 1024w, /wp-content/uploads/2025/06/Maven-Mechanics-Case-Studies-for-landing-pages-2025-1-1536x1086.png 1536w, /wp-content/uploads/2025/06/Maven-Mechanics-Case-Studies-for-landing-pages-2025-1-scaled.png 2560w"
+            sizes="(max-width: 640px) 92vw, (max-width: 960px) 340px, 380px"
+            alt="Maven Mechanics SEO case study cover: organic traffic increased by 146.32%, generating 205+ calls per month from their 3 GBP locations" width="1024" height="724" loading="lazy" decoding="async">
+          <span class="case-pdf-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>PDF</span>
+        </div>
+        <div class="case-body">
+          <div class="case-label">Mobile Auto Repair · Lehi, Utah</div>
+          <h3 class="case-title">Maven Mechanics</h3>
+          <p class="case-text">A mobile automotive repair business based in Lehi, serving nearby areas such as Murray and South Jordan, with a minimal online presence. The goal was stronger local visibility and a place in the Google Local Pack.</p>
+          <div class="case-stats">
+          <div class="case-stat"><div class="case-stat-num">146.32%</div><div class="case-stat-label">increase in organic traffic</div></div>
+          <div class="case-stat"><div class="case-stat-num">205+</div><div class="case-stat-label">calls per month from their 3 GBP locations</div></div>
+          </div>
+          <ul class="case-tags" aria-label="What we did">
+          <li>Technical SEO</li>
+          <li>On-page content</li>
+          <li>Google Business Profile</li>
+          <li>Link building</li>
+          </ul>
+          <a href="/wp-content/uploads/2025/06/Maven-Mechanics-Case-Studies-for-landing-pages-2025.pdf" class="btn btn-outline case-download" target="_blank" rel="noopener noreferrer"
+            aria-label="Read the Maven Mechanics case study (PDF, opens in a new tab)">Read the Case Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </article>
+
+      <article class="case-card">
+        <div class="case-media">
+          <img src="/wp-content/uploads/2025/06/Arbor-Case-Studies-for-landing-pages-2025-1-1024x724.png"
+            srcset="/wp-content/uploads/2025/06/Arbor-Case-Studies-for-landing-pages-2025-1-768x543.png 768w, /wp-content/uploads/2025/06/Arbor-Case-Studies-for-landing-pages-2025-1-1024x724.png 1024w, /wp-content/uploads/2025/06/Arbor-Case-Studies-for-landing-pages-2025-1-1536x1086.png 1536w, /wp-content/uploads/2025/06/Arbor-Case-Studies-for-landing-pages-2025-1-scaled.png 2560w"
+            sizes="(max-width: 640px) 92vw, (max-width: 960px) 340px, 380px"
+            alt="Arbor Plus SEO case study cover: generating 145+/monthly leads via organic channels" width="1024" height="724" loading="lazy" decoding="async">
+          <span class="case-pdf-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>PDF</span>
+        </div>
+        <div class="case-body">
+          <div class="case-label">Tree Care · Salt Lake City, Utah</div>
+          <h3 class="case-title">Arbor Plus</h3>
+          <p class="case-text">A full-service tree care company whose online visibility did not match the quality of its work. The goal was better local rankings and more qualified local leads.</p>
+          <div class="case-stats">
+          <div class="case-stat"><div class="case-stat-num">145+</div><div class="case-stat-label">monthly leads via organic channels</div></div>
+          <div class="case-stat"><div class="case-stat-num">40%</div><div class="case-stat-label">increase in conversion volume</div></div>
+          </div>
+          <ul class="case-tags" aria-label="What we did">
+          <li>Technical SEO</li>
+          <li>On-page content</li>
+          <li>Google Business Profile</li>
+          <li>Link building</li>
+          </ul>
+          <a href="/wp-content/uploads/2025/06/Arbor-Case-Studies-for-landing-pages-2025.pdf" class="btn btn-outline case-download" target="_blank" rel="noopener noreferrer"
+            aria-label="Read the Arbor Plus case study (PDF, opens in a new tab)">Read the Case Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </article>
+
     </div>
 
   </div>
