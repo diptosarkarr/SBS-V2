@@ -4,7 +4,8 @@
     python scripts/audit_pricing_cards.py --list   # print the order system's categories and card ids
 
 Rules it enforces (SERVICE-PAGE-GUIDELINES.md section 4, "Pricing"):
-  * a page calls its whole category: [sbs_pricing_cards category="<slug>" popular="<id>" title="..."]
+  * a page calls its whole category: [sbs_pricing_cards category="<slug>" variants="dropdown" title="..."]
+  * every shortcode has variants="dropdown" and no popular= (plugin update 2026-12-08: the order system sets the popular card)
   * ids="..." is only for a card outside the page's own category (or on a page with no dedicated category)
   * no stale id (one the order system no longer has) and no unknown category slug
   * every card in the order system is shown on some page, except the ids in HIDDEN_IDS (quote-only services such as
@@ -99,12 +100,16 @@ def audit(catalog: dict) -> int:
         name, notes = path.name, []
         for sc in shortcodes:
             category, ids = sc.get("category", ""), split_ids(sc.get("ids", ""))
+            if sc.get("variants") != "dropdown":
+                notes.append('missing variants="dropdown"')
+            if "popular" in sc:
+                notes.append("drop popular= (the order system sets the popular card)")
             shown_anywhere.update(ids)
             if category in catalog:
                 shown_anywhere.update(members[category])
             if category and category not in catalog:
                 notes.append(f"unknown category '{category}' (known: python scripts/audit_pricing_cards.py --list)")
-            elif category and not card_ids("category=" + urllib.parse.quote(category)):
+            elif category and not card_ids("variants=dropdown&category=" + urllib.parse.quote(category)):
                 notes.append(f"category '{category}' renders no card")
             for card in ids:
                 if card not in owner:

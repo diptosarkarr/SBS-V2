@@ -27,7 +27,7 @@ def live_cards(src):
         qs = html.unescape(m.group(1))
     elif sc:  # server-rendered pricing: same parameters as the old iframe URL
         attrs = dict(re.findall(r'(\w+)="([^"]*)"', html.unescape(sc.group(1))))
-        qs = urllib.parse.urlencode({k: v for k, v in attrs.items() if k in ('category', 'ids', 'popular', 'title')})
+        qs = urllib.parse.urlencode({k: v for k, v in attrs.items() if k in ('category', 'ids', 'variants', 'title')})
     else:
         return
     query = urllib.parse.parse_qs(qs)

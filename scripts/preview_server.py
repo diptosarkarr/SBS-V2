@@ -9,7 +9,8 @@
 
 Each page is served as header.html + the page + footer.html, the way WordPress assembles it. The pricing
 shortcode [sbs_pricing_cards ...] is expanded the way the plugin does it: the order system's endpoint is
-fetched (cached for a minute) and its style and markup are placed inline. Popup shortcodes are dropped.
+fetched (cached for a minute) and its style, markup and tier-dropdown script are placed inline (variants="dropdown"
+is passed on). Popup shortcodes are dropped.
 Nothing is written to disk.
 """
 import html
@@ -38,7 +39,7 @@ def read(name: str) -> str:
 def expand_cards(match: re.Match) -> str:
     """What the pricing plugin renders inline: the endpoint's <style> and its .pc-wrap markup (no <body>/<script>)."""
     attrs = dict(re.findall(r'(\w+)="([^"]*)"', html.unescape(match.group(1))))
-    query = {key: attrs[key] for key in ("ids", "category", "title", "popular") if key in attrs}
+    query = {key: attrs[key] for key in ("ids", "category", "title", "variants") if key in attrs}
     url = CARDS + urllib.parse.urlencode(query, safe=",")
     cached = _card_cache.get(url)
     if cached and time.time() - cached[0] < CARD_TTL_SECONDS:
@@ -49,7 +50,9 @@ def expand_cards(match: re.Match) -> str:
         css = "".join(re.findall(r"<style[^>]*>(.*?)</style>", body, re.S))
         css = re.sub(r"(?<![\w-])body\{[^}]*\}", "", css)
         inner = re.search(r"<body[^>]*>(.*?)<script", body, re.S).group(1)
-        rendered = f"<style>{css}</style>{inner}"
+        picker = "".join(f"<script>{js}</script>" for js in re.findall(r"<script[^>]*>(.*?)</script>", body, re.S)
+                         if "pc-select" in js)  # the tier dropdown; the iframe height reporter stays out
+        rendered = f"<style>{css}</style>{inner}{picker}"
     except Exception as error:  # the preview still opens without the cards
         return f"<p style='padding:24px;color:#b3261e'>Pricing cards could not be loaded ({html.escape(str(error))}).</p>"
     _card_cache[url] = (time.time(), rendered)

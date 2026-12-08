@@ -124,6 +124,11 @@ def check_structure(src, errors, warns, page_name=""):
             if len(shortcodes) != 1 or frames:
                 errors.append(f"expected exactly 1 [sbs_pricing_cards] shortcode and no pricing iframe, found "
                               f"{len(shortcodes)} shortcode(s) and {len(frames)} iframe(s)")
+            for shortcode in shortcodes:  # plugin update 2026-12-08: tier dropdowns on, popular card set in the order system
+                if 'variants="dropdown"' not in shortcode:
+                    errors.append('pricing shortcode needs variants="dropdown" (plugin update 2026-12-08)')
+                if re.search(r"popular=", shortcode):
+                    errors.append("pricing shortcode must not carry popular= (the order system sets the popular card now)")
             frames = shortcodes
         else:
             if len(frames) != 1:
@@ -225,7 +230,8 @@ def check_ids(frames, errors):
         src = re.search(r'src="([^"]+)"', frames[0]).group(1)
         ids = urllib.parse.parse_qs(urllib.parse.urlparse(html.unescape(src)).query).get("ids", [""])[0].split(",")
     if category:  # a whole order-system category: it must exist and render at least one card
-        url = "https://order.sitesbysara.com/configure/pricing-cards?category=" + urllib.parse.quote(category)
+        url = ("https://order.sitesbysara.com/configure/pricing-cards?variants=dropdown&category="
+               + urllib.parse.quote(category))
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         try:
             body = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore")
