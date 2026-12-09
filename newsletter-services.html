@@ -523,6 +523,72 @@
     }
 
     /* ============================================================
+     NEWSLETTER ARCHIVE SECTION
+     ============================================================ */
+    .newsletter-archive-section {
+      padding: var(--section-gap) 0;
+      background: var(--bg-light);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .newsletter-archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .newsletter-archive-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .newsletter-archive-card:hover {
+      border-color: var(--brand-blue);
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .newsletter-archive-month {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+    }
+
+    .newsletter-archive-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+
+    .newsletter-archive-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--brand-coral);
+      margin-top: auto;
+    }
+
+    .newsletter-archive-cta svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
      ALTERNATING STORYTELLING FEATURES (High Breathing Space)
      ============================================================ */
     .story-features-section {
@@ -1120,6 +1186,34 @@
             alt="Email deliverability checklist next to an open and click rate performance report" width="520" height="390" />
         </div>
       </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     NEWSLETTER ARCHIVE
+     ============================================================ -->
+<section class="newsletter-archive-section" id="newsletter-archive" aria-label="Past Newsletters">
+  <div class="container">
+
+    <div class="section-header">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        Newsletter Archive
+      </div>
+      <h2 class="h2-title">Past newsletters, available to read.</h2>
+      <p class="lead-text">Browse previous editions sent to our subscribers.</p>
+    </div>
+
+    <div class="newsletter-archive-grid">
+
+      <a href="https://backend.leadconnectorhq.com/emails/schedule/preview/p9Gxo6ZIxaSCi3PTCwLu/6b0dba610e3688086ec57658" target="_blank" rel="noopener" class="newsletter-archive-card">
+        <div class="newsletter-archive-month">December 2026</div>
+        <div class="newsletter-archive-title">December 2026 Newsletter</div>
+        <span class="newsletter-archive-cta">Read edition <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+
     </div>
 
   </div>
