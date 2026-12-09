@@ -44,7 +44,7 @@ function sbs_sitemap_page_groups() {
 		'About Us'           => array( 'who-we-are', 'awards-recognition', 'giving-back', 'what-our-clients-say', 'our-clients', 'tools-we-love', 'become-a-partner' ),
 		'Locations'          => array( 'colorado' ),
 		'Support & Updates'  => array( 'support', 'newsletter' ),
-		'Legal'              => array( 'privacy-policy', 'terms-of-service', 'cookie-policy' ),
+		'Legal'              => array( 'master-service-agreement', 'privacy-policy', 'terms-of-service', 'cookie-policy' ),
 	);
 	$groups = apply_filters( 'sbs_sitemap_page_groups', $groups );
 	return is_array( $groups ) ? $groups : array();

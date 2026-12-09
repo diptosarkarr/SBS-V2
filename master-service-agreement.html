@@ -1,0 +1,819 @@
+<!-- page-sync: master-service-agreement.html -->
+
+<!-- Google Fonts: Manrope -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     DESIGN SYSTEM & TOKENS (Sites by Sara Design System)
+     ============================================================ */
+  :root {
+    /* Vertical padding of every full-width section (top and bottom): one value so the gap between sections is identical across the site. */
+    --section-gap: clamp(32px, 4vw, 50px);
+    --brand-blue: #3A539B;
+    --brand-blue-hover: #2F437D;
+    --brand-blue-tint: #EEF2FA;
+    --brand-blue-subtle: #F6F8FD;
+
+    --brand-coral: #ea4e5f;
+    --brand-coral-hover: #d43d4e;
+    --brand-coral-tint: #FDEEEE;
+
+    --brand-peach: #FCEFE5;
+    --brand-peach-hover: #F8E3D4;
+    --brand-peach-tint: #FFF9F5;
+
+    --brand-gradient: linear-gradient(135deg, #0250c5 0%, #d43f8d 100%);
+    --brand-gradient-hover: linear-gradient(135deg, #0243a4 0%, #c0337d 100%);
+
+    --navy: #1E2140;
+    --navy-dark: #13152C;
+    --slate: #5F6368;
+    --slate-light: #80868B;
+    --slate-subtle: #9AA0A6;
+
+    --border: #DCE2EE;
+    --border-light: #ECEFF5;
+    --border-card: #DFE4EE;
+
+    --bg-white: #FFFFFF;
+    --bg-light: #F9FAFD;
+    --bg-banner: #FCEFE5;
+    --bg-callout: #FFFBF7;
+
+    --font: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    --radius-pill: 9999px;
+
+    --shadow-subtle: 0 1px 3px rgba(30, 33, 64, 0.06), 0 4px 10px rgba(30, 33, 64, 0.04);
+    --shadow-card: 0 1px 3px rgba(30, 33, 64, 0.08), 0 4px 14px rgba(30, 33, 64, 0.05);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font);
+    color: var(--navy);
+    background-color: var(--bg-white);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: var(--brand-blue);
+    text-decoration: none;
+  }
+
+  a:hover,
+  a:focus-visible {
+    color: var(--brand-blue-hover);
+    text-decoration: underline;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ============================================================
+     PAGE TITLE BANNER
+     ============================================================ */
+  .page-title-banner {
+    position: relative;
+    overflow: hidden;
+    background: var(--brand-gradient);
+    padding: clamp(52px, 6vw, 76px) 24px;
+    text-align: center;
+    color: #FFFFFF;
+    box-shadow: 0 6px 28px rgba(2, 80, 197, 0.18);
+  }
+
+  .page-title-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 14% 20%, rgba(255, 255, 255, 0.2) 0%, transparent 40%),
+      radial-gradient(circle at 86% 80%, rgba(212, 63, 141, 0.32) 0%, transparent 50%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0.08) 100%);
+    pointer-events: none;
+  }
+
+  .page-title-banner-mesh {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .page-title-banner-mesh::before,
+  .page-title-banner-mesh::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(55px);
+    opacity: 0.22;
+  }
+
+  .page-title-banner-mesh::before {
+    width: 320px;
+    height: 320px;
+    background: #FFFFFF;
+    top: -120px;
+    left: 8%;
+  }
+
+  .page-title-banner-mesh::after {
+    width: 280px;
+    height: 280px;
+    background: var(--brand-coral);
+    bottom: -80px;
+    right: 10%;
+  }
+
+  .page-title-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .page-banner-h1 {
+    font-size: clamp(1.85rem, 1.5rem + 1.2vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #FFFFFF;
+    letter-spacing: -0.025em;
+    margin: 0;
+    text-shadow: 0 2px 16px rgba(2, 40, 100, 0.3);
+  }
+
+  /* ============================================================
+     LEGAL META BAR
+     ============================================================ */
+  .legal-meta-section {
+    border-bottom: 1px solid var(--border-light);
+    background: var(--bg-light);
+  }
+
+  .legal-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 28px;
+    padding: 20px 0;
+    font-size: 0.88rem;
+    color: var(--slate);
+  }
+
+  .legal-meta-bar strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .legal-meta-updated {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--brand-blue-tint);
+    color: var(--brand-blue);
+    font-weight: 600;
+    font-size: 0.82rem;
+  }
+
+  /* ============================================================
+     LEGAL DOCUMENT LAYOUT (TOC + Content)
+     ============================================================ */
+  .legal-section {
+    padding: var(--section-gap) 0;
+  }
+
+  .legal-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+  }
+
+  .legal-toc {
+    position: sticky;
+    top: 24px;
+    padding: 20px;
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    background: var(--bg-light);
+  }
+
+  .legal-toc-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--slate-light);
+    margin-bottom: 14px;
+  }
+
+  .legal-toc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
+  .legal-toc-list a {
+    color: var(--slate);
+    font-size: 0.86rem;
+    font-weight: 500;
+    line-height: 1.4;
+    display: block;
+  }
+
+  .legal-toc-list a:hover,
+  .legal-toc-list a:focus-visible {
+    color: var(--brand-blue);
+    text-decoration: none;
+  }
+
+  .legal-content {
+    max-width: 760px;
+  }
+
+  .legal-content section {
+    margin-bottom: 40px;
+    scroll-margin-top: 24px;
+  }
+
+  .legal-content section:last-child {
+    margin-bottom: 0;
+  }
+
+  .legal-h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .legal-content p {
+    font-size: 0.98rem;
+    color: var(--slate);
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+
+  .legal-content p:last-child {
+    margin-bottom: 0;
+  }
+
+  .legal-content strong {
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  .legal-content ul,
+  .legal-content ol {
+    margin: 0 0 14px 22px;
+    color: var(--slate);
+    font-size: 0.98rem;
+    line-height: 1.75;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .legal-content .legal-caps p {
+    font-size: 0.92rem;
+  }
+
+  .legal-content a {
+    word-break: break-word;
+  }
+
+  /* ============================================================
+     RESPONSIVE BREAKPOINTS
+     ============================================================ */
+  @media (max-width: 900px) {
+    .legal-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .legal-toc {
+      position: static;
+      top: auto;
+    }
+
+    .legal-toc-list {
+      max-height: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .page-title-banner {
+      padding: 44px 18px;
+    }
+  }
+
+  /* ============================================================
+     MASTER SERVICE AGREEMENT additions (sub-headings, table, note, party cards)
+     ============================================================ */
+  .legal-content .legal-h3 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 22px 0 8px;
+  }
+
+  .legal-content .legal-h4 {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 16px 0 6px;
+  }
+
+  .legal-content .legal-h2 + .legal-h3 {
+    margin-top: 14px;
+  }
+
+  .legal-note {
+    margin: 4px 0 14px;
+    padding: 16px 20px;
+    border: 1px solid var(--border-card);
+    border-left: 4px solid var(--brand-blue);
+    border-radius: var(--radius-md);
+    background: var(--brand-blue-subtle);
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--slate);
+  }
+
+  .legal-table-wrap {
+    margin: 0 0 14px;
+    overflow-x: auto;
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+  }
+
+  .legal-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    color: var(--slate);
+  }
+
+  .legal-table th,
+  .legal-table td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border-light);
+    line-height: 1.55;
+  }
+
+  .legal-table th {
+    background: var(--brand-blue-tint);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .legal-table td:nth-child(2) {
+    color: var(--navy);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .legal-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .legal-parties {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .legal-party {
+    padding: 18px 20px;
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    background: var(--bg-light);
+  }
+
+  .legal-party-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--brand-coral);
+    margin-bottom: 8px;
+  }
+
+  .legal-party p {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 600px) {
+    .legal-parties {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+<!-- ============================================================
+       PAGE TITLE BANNER
+       ============================================================ -->
+<section class="page-title-banner" aria-label="Page Title">
+  <div class="page-title-banner-mesh" aria-hidden="true"></div>
+  <div class="container page-title-inner">
+    <h1 class="page-banner-h1">Master Service Agreement</h1>
+  </div>
+</section>
+
+<!-- ============================================================
+       LEGAL META BAR
+       ============================================================ -->
+<section class="legal-meta-section">
+  <div class="container">
+    <div class="legal-meta-bar">
+      <span>For: <strong>Sites by Sara</strong></span>
+      <span>Website: <a href="https://sitesbysara.com" target="_blank"
+          rel="noopener noreferrer">sitesbysara.com</a></span>
+      <span>Related: <a href="/terms-of-service/">Terms of Service</a> &middot; <a href="/privacy-policy/">Privacy
+          Policy</a></span>
+      <span class="legal-meta-updated">Last updated: December 9, 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+       LEGAL DOCUMENT (TOC + Content)
+       ============================================================ -->
+<section class="legal-section">
+  <div class="container">
+    <div class="legal-layout">
+
+      <!-- Table of Contents -->
+      <nav class="legal-toc" aria-label="Table of contents">
+        <div class="legal-toc-label">On This Page</div>
+        <ul class="legal-toc-list">
+          <li><a href="#parties">Parties</a></li>
+          <li><a href="#recitals">Recitals</a></li>
+          <li><a href="#section-1">1. Services</a></li>
+          <li><a href="#section-2">2. Fees &amp; Payment</a></li>
+          <li><a href="#section-3">3. Term, Termination &amp; Default</a></li>
+          <li><a href="#section-4">4. Client Review &amp; QA Phase</a></li>
+          <li><a href="#section-5">5. Deliverable Acceptance &amp; Corrections</a></li>
+          <li><a href="#section-6">6. Client Satisfaction Commitment</a></li>
+          <li><a href="#section-7">7. Project Scope, Revisions &amp; Delays</a></li>
+          <li><a href="#section-8">8. Independent Contractor &amp; Non-Exclusivity</a></li>
+          <li><a href="#section-9">9. Third-Party Referrals</a></li>
+          <li><a href="#section-10">10. Intellectual Property &amp; Ownership</a></li>
+          <li><a href="#section-11">11. Confidentiality</a></li>
+          <li><a href="#section-12">12. Warranties &amp; Representations</a></li>
+          <li><a href="#section-13">13. Limitation of Liability</a></li>
+          <li><a href="#section-14">14. Indemnification</a></li>
+          <li><a href="#section-15">15. Return of Client Property</a></li>
+          <li><a href="#section-16">16. Dispute Resolution</a></li>
+          <li><a href="#section-17">17. Equitable Relief &amp; Remedies</a></li>
+          <li><a href="#section-18">18. Force Majeure</a></li>
+          <li><a href="#section-19">19. General Provisions</a></li>
+          <li><a href="#section-20">20. Notices</a></li>
+          <li><a href="#section-21">21. Acknowledgment</a></li>
+          <li><a href="#signatures">Signatures</a></li>
+        </ul>
+      </nav>
+
+      <!-- Content -->
+      <article class="legal-content">
+
+        <section id="parties">
+          <h2 class="legal-h2">Parties</h2>
+          <p><strong>Accelerate Media Group, Inc.</strong>, doing business as Sites by Sara<br><a href="mailto:sara@sitesbysara.com">sara@sitesbysara.com</a> | <a href="tel:+13853555351">(385) 355-5351</a></p>
+          <p>This Master Service Agreement ("Agreement") is entered into and effective as of the date signed below ("Effective Date"), by and between the Client identified below and Sara Lambrinos, President and Founder of Accelerate Media Group, Inc., doing business as Sites by Sara ("Service Provider"), located at 5769 S. Sagewood Drive, Salt Lake City, UT 84107. Client and Service Provider may be referred to individually as a "Party" and collectively as the "Parties."</p>
+          <div class="legal-note">
+            <strong>Client details and signatures.</strong> The client information and signature blocks are completed on the signed copy we issue for each engagement. This page shows the standard terms that apply to every client.
+          </div>
+        </section>
+
+        <section id="recitals">
+          <h2 class="legal-h2">Recitals</h2>
+          <p>A. Sites by Sara provides professional web design and digital marketing services.</p>
+          <p>B. Client desires to engage Service Provider to provide certain services under the terms and conditions outlined in this Agreement and one or more Statements of Work ("SOW").</p>
+          <p>C. Each Party represents that it has the full authority to enter into this Agreement and perform its obligations hereunder.</p>
+          <p>NOW, THEREFORE, in consideration of the mutual promises and covenants contained herein, the Parties agree as follows:</p>
+        </section>
+
+        <section id="section-1">
+          <h2 class="legal-h2">1. Services</h2>
+          <h3 class="legal-h3">1.1. Scope of Services</h3>
+          <p>Service Provider shall perform services as described in one or more written Statements of Work ("SOW") executed by the Parties and incorporated into this Agreement by reference. Services may include, but are not limited to:</p>
+          <ul>
+            <li>Website design and development</li>
+            <li>Website redesign and updates</li>
+            <li>Graphic design and print services</li>
+            <li>E-commerce setup and configuration</li>
+            <li>Search engine and LLM optimization</li>
+            <li>Social media marketing services</li>
+            <li>Digital advertising services</li>
+            <li>Email newsletter and text message marketing</li>
+            <li>Website maintenance and hosting services</li>
+            <li>Content creation and copywriting (if included in SOW)</li>
+          </ul>
+          <h3 class="legal-h3">1.2. Out of Scope Services</h3>
+          <p>Any services outside the agreed SOW scope are excluded unless agreed to in writing via a signed Change Order.</p>
+        </section>
+
+        <section id="section-2">
+          <h2 class="legal-h2">2. Fees &amp; Payment</h2>
+          <h3 class="legal-h3">2.1. Rates</h3>
+          <p>Client shall pay Service Provider the fees outlined in the applicable SOW. Rates quoted in any proposal apply to that engagement and are subject to change for future projects.</p>
+          <h3 class="legal-h3">2.2. Payment Schedule</h3>
+          <ul>
+            <li>One-time projects: A non-refundable deposit of 50% is due before project work begins. Additional payments come due according to agreed-upon terms. Final payment comes due upon project completion, at which point final files or login credentials are transferred.</li>
+            <li>Ongoing retainer or maintenance services: Invoiced monthly and typically due upon receipt or within 15 days of invoice date.</li>
+            <li>Out-of-scope work: Billed at our hourly rate, as defined in the SOW, in 15-minute increments, in addition to any contracted rate. All out-of-scope work will be confirmed in writing before it begins.</li>
+          </ul>
+          <h3 class="legal-h3">2.3. Payment Methods &amp; Processing Fees</h3>
+          <p>The following payment methods are accepted. Fee-free methods are encouraged:</p>
+          <div class="legal-table-wrap">
+            <table class="legal-table">
+              <thead><tr><th scope="col">Payment Method</th><th scope="col">Processing Fee</th><th scope="col">Notes</th></tr></thead>
+              <tbody>
+                <tr><td>Check or Cash</td><td>None</td><td>Payee: Sites by Sara. Deliver to 5769 S Sagewood Drive, Murray, UT 84107</td></tr>
+                <tr><td>ACH Bank Transfer/Debit Card</td><td>None</td><td>Enter via QuickBooks invoice link</td></tr>
+                <tr><td>Zelle</td><td>None</td><td>payments@sitesbysara.com or 385-355-5351</td></tr>
+                <tr><td>Credit Card</td><td>3%</td><td>Added to invoice total</td></tr>
+                <tr><td>PayPal</td><td>3%</td><td>payments@sitesbysara.com</td></tr>
+                <tr><td>Veem</td><td>3%</td><td>payments@sitesbysara.com — international</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="legal-h3">2.4. Payment Terms &amp; Collections</h3>
+          <h4 class="legal-h4">2.4.1. Payment Method on File</h4>
+          <p>To ensure uninterrupted service and streamline administrative processes, all clients are required to maintain a valid payment method (ACH bank transfer or credit card) securely on file through our invoicing system (Intuit QuickBooks). By signing this Agreement, Client agrees to authorize recurring or automated payments for ongoing retainer, hosting, and maintenance services in accordance with their active Statement of Work (SOW).</p>
+          <h4 class="legal-h4">2.4.2. Payment &amp; Late Fees</h4>
+          <p>Payment is due per the terms specified on each invoice (typically Due Upon Receipt, Net 7, or Net 15). If payment is not received within 30 days past due, a 5% late fee is applied to the total invoiced amount. An additional 5% late fee is reapplied for every subsequent 30 days that the invoice remains unpaid.</p>
+          <h4 class="legal-h4">2.4.3. Suspension &amp; Collections</h4>
+          <p>Services will be suspended if the account is not brought current within 90 days past due. Invoices and accounts outstanding for 120 days or more may be referred to a collections agency.</p>
+          <h3 class="legal-h3">2.5. Third-Party Financing Options</h3>
+          <p>Client may elect to finance all or part of the project fee through third-party financing offered via Affirm or QuickBooks Online / Intuit Financing ("Third-Party Financing"). Third-Party Financing is subject entirely to the applicable third-party provider's application, approval, terms, rates, and conditions. Sites by Sara does not control, guarantee, warrant, or receive compensation contingent on the approval or terms of any Third-Party Financing, and Client's relationship with such provider is separate from, and independent of, this Agreement.</p>
+          <h3 class="legal-h3">2.6. Client Reimbursable Expenses</h3>
+          <p>Client shall reimburse Service Provider for all pre-approved third-party costs incurred on Client's behalf, including domain registration, hosting fees, premium plugins, stock photography licenses, and other software or subscriptions, unless such costs are explicitly included in the project fee.</p>
+          <h3 class="legal-h3">2.7. Non-Refundable Payments</h3>
+          <p>All payments collected are non-refundable. Client satisfaction is our top priority. The deposit is non-refundable under all circumstances.</p>
+        </section>
+
+        <section id="section-3">
+          <h2 class="legal-h2">3. Term, Termination &amp; Default</h2>
+          <h3 class="legal-h3">3.1. Commencement &amp; Term</h3>
+          <p>This Agreement shall commence on the Effective Date and continue until terminated in accordance with this Section.</p>
+          <h3 class="legal-h3">3.2. Notice Required</h3>
+          <p>For ongoing retainer services (including Website Hosting and Maintenance plans), either Party may terminate the recurring service by providing at least thirty (30) days' prior written notice of non-renewal before the next billing cycle. The 30-day notice requirement applies exclusively to ongoing retainers and maintenance plans.</p>
+          <h3 class="legal-h3">3.3. Bundled Services Cancellation Fee</h3>
+          <p>Because SSL certificates, domain names, email accounts, and hosting services may be bundled and procured on Client's behalf, early termination of such bundled services will result in a one-time cancellation fee of $150.</p>
+          <h3 class="legal-h3">3.4. Early Cancellation</h3>
+          <p>In the event that Client chooses to terminate an active Statement of Work (SOW) prior to its completion when Service Provider is not in breach, Client shall pay Service Provider an early cancellation fee totaling seventy-five percent (75%) of the remaining unbilled value of that specific active SOW as of the date of termination. This 75% early cancellation fee applies strictly to fixed-scope active SOWs and does not apply to ongoing retainer or maintenance services.</p>
+          <p>This kill fee applies regardless of the stage of project completion and is in addition to payment owed for all work completed up to the termination date. Client expressly acknowledges that Service Provider commits design, development, marketing, and project management resources based on the full contracted scope, and that this kill fee is a reasonable estimate of losses incurred from early termination.</p>
+          <h3 class="legal-h3">3.5. Prorated Payment for Active Projects</h3>
+          <p>If Client cancels an active SOW before completion, a prorated payment is due for all work completed up to the date of cancellation. Service Provider will provide a written accounting of completed work upon request.</p>
+          <h3 class="legal-h3">3.6. Reversion to Standard Rates Upon Cancellation</h3>
+          <p>Any discounts, credits, or bundle pricing applied to the original proposal are contingent upon completion of the full project scope. In the event of early cancellation, the prorated amount due will be calculated based on Service Provider's full standard rates and service costs — not the discounted or bundled rate quoted. Client acknowledges this reversion as a condition of any promotional or package pricing offered.</p>
+          <h3 class="legal-h3">3.7. Dissolution or Insolvency</h3>
+          <p>This Agreement shall terminate automatically, without further notice, if either Party dissolves, becomes insolvent, files for bankruptcy, or ceases business operations. In such an event, Service Provider shall invoice for all work completed to the date of termination, which shall be immediately due and payable.</p>
+          <h3 class="legal-h3">3.8. Right to Cure</h3>
+          <p>In the event that a Party defaults on any term of this Agreement, the non-defaulting Party shall provide written notice of the default. The defaulting Party shall have thirty (30) calendar days after receipt of such notice to cure the default. If the default is not cured within this period, the non-defaulting Party may exercise all remedies available under this Agreement or at law, including immediate termination.</p>
+          <h3 class="legal-h3">3.9. Termination for Cause</h3>
+          <p>If a breach is not cured within the Right to Cure period, the non-breaching Party may terminate this Agreement immediately upon written notice and pursue all available legal remedies.</p>
+        </section>
+
+        <section id="section-4">
+          <h2 class="legal-h2">4. Client Review &amp; QA Phase</h2>
+          <h3 class="legal-h3">4.1. Evaluation Period &amp; Revision Rounds</h3>
+          <p>Once work is shared with the Client, they will have thirty (30) calendar days to evaluate deliverables and request reasonable adjustments within the agreed project scope. This period is known as the "Client QA Phase." Projects include up to three (3) distinct rounds of design revisions during development and up to three (3) distinct rounds of structured feedback and revisions during the Client QA Phase. To ensure efficient revisions, all Client feedback for each round must be consolidated and bundled into a single written communication.</p>
+          <h3 class="legal-h3">4.2. Scope Determination &amp; Final Payment</h3>
+          <p>Service Provider will address change requests promptly and obtain Client sign-off before publishing the website live. As soon as it is determined that the website has been completed in accordance with the project scope, the final payment becomes due — regardless of the site's actual publication date.</p>
+          <h3 class="legal-h3">4.3. Training &amp; Credential Delivery</h3>
+          <p>Upon project conclusion, Service Provider will provide Client with training to support independent updates to the website (where applicable for CMS websites) and will deliver all site login credentials.</p>
+          <h3 class="legal-h3">4.4. Additional Revision Reviews</h3>
+          <p>If Client is not satisfied with how the pages present or perform after completing three full sets of revisions, a meeting may be scheduled to review remaining concerns and ensure any additional requests are reasonable in light of the agreed SOW. Any clear outside-of-scope requests identified during or following this review will be treated as billable time, and a separate SOW will be issued.</p>
+        </section>
+
+        <section id="section-5">
+          <h2 class="legal-h2">5. Deliverable Acceptance &amp; Corrections</h2>
+          <h3 class="legal-h3">5.1. Defective Deliverable Corrections</h3>
+          <p>All deliverables (such as design and development work) are subject to Client's review and approval of the completed services. If any services delivered under this Agreement are defective, incomplete, or not in conformance with the agreed SOW, Client shall have the right to notify Service Provider in writing, at which time Service Provider shall promptly correct such work within a reasonable time at no additional charge.</p>
+          <h3 class="legal-h3">5.2. Acceptance of Work</h3>
+          <p>Client's failure to provide written notice of any defect or deficiency within the Client QA Phase shall constitute acceptance of the work as delivered.</p>
+        </section>
+
+        <section id="section-6">
+          <h2 class="legal-h2">6. Client Satisfaction Commitment</h2>
+          <h3 class="legal-h3">6.1. Quality Commitment &amp; Communication</h3>
+          <p>Sites by Sara is committed to delivering services to Client's satisfaction. We pledge to maintain open, transparent communication throughout every engagement, diligently address any concerns as they arise, and make all reasonable adjustments and revisions necessary to ensure that project requirements and expectations are met.</p>
+          <h3 class="legal-h3">6.2. Dispute Escalation &amp; Conditions</h3>
+          <p>In the event of a concern or dispute regarding the quality of deliverables, Client agrees to raise the issue promptly and in writing, providing Service Provider a reasonable opportunity to respond and resolve. Service Provider's commitment to satisfaction is contingent on Client's timely communication, provision of content and feedback, and fulfillment of payment obligations.</p>
+        </section>
+
+        <section id="section-7">
+          <h2 class="legal-h2">7. Project Scope, Revisions &amp; Delays</h2>
+          <h3 class="legal-h3">7.1. Scope of Work &amp; Deviations</h3>
+          <p>The deliverables outlined in the applicable SOW, including any agreed-upon Client Promised Content (CPC), represent the Scope of Work to which Service Provider is bound. Any significant deviations — such as extensive content rewrites, large-scale image replacements, or new feature requests — will not be accommodated under the original agreement and will be treated as out-of-scope work.</p>
+          <h3 class="legal-h3">7.2. Revision Rounds &amp; Change Orders</h3>
+          <p>Each project, unless otherwise specified, includes up to three (3) design revision rounds and up to three (3) Client QA Phase revision rounds. A "revision" means reasonable changes within the original project scope, provided that feedback for each round is bundled into a single comprehensive written submission. Requests outside the included revision rounds or changes that materially alter the agreed scope will require a signed Change Order and will be billed at our hourly rate in 15-minute increments.</p>
+          <h3 class="legal-h3">7.3. Timeline Delays &amp; Restart Fees</h3>
+          <p>If Client delays cause the project to extend beyond the estimated timeline, Service Provider reserves the right to adjust the project schedule. A project restart fee may be assessed if the project has been dormant for 30 or more days. Any project started and not completed within one calendar year of the most recent client communication will be deemed inactive and result in a forfeiture of deliverables and the project will be considered closed. If Client later wishes to resume work, it will be treated as a brand new SOW. Contractor is not required to keep Client files for longer than a reasonable timeframe.</p>
+        </section>
+
+        <section id="section-8">
+          <h2 class="legal-h2">8. Independent Contractor &amp; Non-Exclusivity</h2>
+          <h3 class="legal-h3">8.1. Independent Contractor Status</h3>
+          <p>Service Provider is an independent contractor and not an employee, partner, joint venturer, or agent of Client. Service Provider shall be solely responsible for its own taxes, insurance, and compliance with applicable laws. Nothing in this Agreement shall be construed to create an employment, partnership, or joint venture relationship.</p>
+          <h3 class="legal-h3">8.2. Non-Exclusive Engagement</h3>
+          <p>This Agreement does not create an exclusive relationship. Client may engage other service providers, and Service Provider may perform services for other clients, provided such activities do not materially interfere with obligations under this Agreement.</p>
+          <h3 class="legal-h3">8.3. Authority Limitations</h3>
+          <p>Service Provider has no authority to bind Client to any agreement, obligation, or liability without prior written consent. Neither Party shall represent to any third party that it has authority to act on behalf of the other Party.</p>
+        </section>
+
+        <section id="section-9">
+          <h2 class="legal-h2">9. Third-Party Referrals</h2>
+          <h3 class="legal-h3">9.1. Vendor Introductions &amp; Referral Fees</h3>
+          <p>Service Provider may introduce Client to third-party vendors, platforms, or service providers and may receive referral fees or commissions from such third parties. Service Provider represents that all recommendations are made in good faith and in Client's best interests. Service Provider will disclose any material referral arrangements upon request.</p>
+        </section>
+
+        <section id="section-10">
+          <h2 class="legal-h2">10. Intellectual Property &amp; Ownership</h2>
+          <h3 class="legal-h3">10.1. Client Ownership Upon Full Payment</h3>
+          <p>Service Provider grants Client a limited, non-exclusive, non-transferable, revocable license to review and evaluate work-in-progress materials and interim deliverables solely for testing and quality assurance during the active project. Upon receipt of full payment for a project, Service Provider automatically assigns to Client all right, title, and interest in and to the final delivered website design, custom code, and custom graphic assets created specifically for that project, constituting final IP ownership transfer. Until full payment is received, all intellectual property and work product remain the exclusive property of Service Provider, and no transfer of ownership or permanent license shall occur.</p>
+          <h3 class="legal-h3">10.2. Portfolio &amp; Marketing Rights</h3>
+          <p>Service Provider retains the right to launch the website with a footer credit identifying Sites by Sara as the web designer. Client may request removal of this credit. Service Provider also retains the right to display the completed work in its portfolio, case studies, social media, email marketing, and other marketing materials, with a link back to Client's website, unless Client requests otherwise in writing.</p>
+          <h3 class="legal-h3">10.3. Third-Party Assets</h3>
+          <p>Client is responsible for obtaining and maintaining proper licenses for all third-party assets used in their project, including fonts, stock photos, plugins, and software. Service Provider will communicate any third-party licensing requirements during the project.</p>
+          <h3 class="legal-h3">10.4. Pre-Existing Materials</h3>
+          <p>Service Provider retains all rights to pre-existing tools, methodologies, templates, frameworks, and intellectual property used to deliver services. Client receives a license to use such materials only as incorporated into the final deliverable.</p>
+        </section>
+
+        <section id="section-11">
+          <h2 class="legal-h2">11. Confidentiality</h2>
+          <h3 class="legal-h3">11.1. Definition of Confidential Information</h3>
+          <p>"Confidential Information" means any information disclosed by one Party ("Disclosing Party") to the other ("Receiving Party") that is marked confidential or that a reasonable person would understand to be confidential, including trade secrets, technical information, business strategies, financial data, customer information, pricing, and the terms of this Agreement.</p>
+          <h3 class="legal-h3">11.2. Protection &amp; Use Obligations</h3>
+          <p>The Receiving Party agrees to: (i) use Confidential Information solely as necessary to perform under this Agreement; (ii) not disclose Confidential Information to third parties except to employees, contractors, or advisors who need access and are bound by equivalent non-disclosure obligations; and (iii) protect Confidential Information with at least the same care used for its own confidential information.</p>
+          <h3 class="legal-h3">11.3. Return of Materials &amp; Survival</h3>
+          <p>Upon written request from the Disclosing Party, the Receiving Party will promptly return or certify destruction of all Confidential Information. The Receiving Party will not attempt to reverse-engineer or independently derive any Confidential Information or Trade Secrets. Non-disclosure obligations survive termination of this Agreement indefinitely or as permitted by applicable law.</p>
+          <h3 class="legal-h3">11.4. Exceptions</h3>
+          <p>Confidentiality obligations do not apply to information that: (a) becomes public without breach of this Agreement; (b) was already known to the Receiving Party; (c) is lawfully obtained from a third party without restriction; (d) is independently developed without use of Confidential Information; or (e) is required to be disclosed by law or court order (with prior notice to the Disclosing Party if permitted).</p>
+        </section>
+
+        <section id="section-12">
+          <h2 class="legal-h2">12. Warranties &amp; Representations</h2>
+          <h3 class="legal-h3">12.1. Service Provider Warrants That:</h3>
+          <ul>
+            <li>Services will be performed in a professional and workmanlike manner consistent with generally accepted industry standards.</li>
+            <li>Service Provider has the right to enter into this Agreement.</li>
+            <li>To the best of its knowledge, original work product delivered will not infringe upon the intellectual property rights of any third party.</li>
+            <li>Execution of this Agreement does not conflict with or breach any other agreement to which Service Provider is a party.</li>
+          </ul>
+          <h3 class="legal-h3">12.2. Client Warrants That:</h3>
+          <ul>
+            <li>Client has the right to use all content, images, trademarks, and materials provided to Service Provider.</li>
+            <li>Client's website and its content will comply with all applicable laws and regulations.</li>
+            <li>Client has full authority to enter into this Agreement.</li>
+          </ul>
+          <h3 class="legal-h3">12.3. Disclaimer of Implied Warranties</h3>
+          <div class="legal-caps"><p>EXCEPT AS EXPRESSLY STATED IN THIS AGREEMENT, SERVICE PROVIDER DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING ANY IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.</p></div>
+        </section>
+
+        <section id="section-13">
+          <h2 class="legal-h2">13. Limitation of Liability</h2>
+          <h3 class="legal-h3">13.1. Consequential Damages &amp; Liability Cap</h3>
+          <div class="legal-caps"><p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, NEITHER PARTY SHALL BE LIABLE TO THE OTHER FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING BUT NOT LIMITED TO LOSS OF PROFITS, REVENUE, DATA, OR BUSINESS OPPORTUNITIES, ARISING OUT OF OR RELATED TO THIS AGREEMENT, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. EXCEPT FOR LIABILITY ARISING FROM A PARTY'S GROSS NEGLIGENCE, WILLFUL MISCONDUCT, BREACH OF CONFIDENTIALITY (SECTION 11), OR INDEMNIFICATION OBLIGATIONS (SECTION 14), SERVICE PROVIDER'S TOTAL CUMULATIVE LIABILITY ARISING UNDER OR RELATED TO THIS AGREEMENT SHALL NOT EXCEED THE TOTAL FEES PAID BY CLIENT TO SERVICE PROVIDER IN THE THREE (3) MONTHS IMMEDIATELY PRECEDING THE EVENT GIVING RISE TO THE CLAIM.</p></div>
+          <h3 class="legal-h3">13.2. Third-Party Platform Exclusions</h3>
+          <p>Service Provider is not responsible for third-party platform outages, hosting provider issues, plugin compatibility problems, or changes to search engine algorithms that affect Client website performance after launch.</p>
+        </section>
+
+        <section id="section-14">
+          <h2 class="legal-h2">14. Indemnification</h2>
+          <h3 class="legal-h3">14.1. Mutual Indemnification Scope</h3>
+          <p>Each Party ("Indemnifying Party") shall defend, indemnify, and hold harmless the other Party, its affiliates, officers, directors, employees, and agents ("Indemnified Party") from and against any third-party claims, liabilities, losses, damages, costs, and expenses (including reasonable attorney's fees) arising out of or resulting from: (i) the Indemnifying Party's material breach of any representation, warranty, or obligation under this Agreement; (ii) any gross negligence or willful misconduct of the Indemnifying Party or its personnel; or (iii) in the case of Client's indemnity, any claim that content, trademarks, or materials provided by Client infringe or misappropriate any third-party intellectual property or privacy right.</p>
+        </section>
+
+        <section id="section-15">
+          <h2 class="legal-h2">15. Return of Client Property</h2>
+          <h3 class="legal-h3">15.1. Return of Credentials &amp; Assets</h3>
+          <p>Upon termination of this Agreement, or at any other time at Client's request, and provided all outstanding invoices are paid in full, Service Provider will promptly return all Client property and information in its possession or control. This includes, without limitation, all equipment, access credentials, documents, records, and other materials, along with any copies thereof.</p>
+        </section>
+
+        <section id="section-16">
+          <h2 class="legal-h2">16. Dispute Resolution</h2>
+          <h3 class="legal-h3">16.1. Informal Negotiation</h3>
+          <p>The Parties agree to attempt in good faith to resolve any dispute, controversy, or claim arising out of or relating to this Agreement through informal negotiation between authorized executives within fifteen (15) calendar days of written notice of dispute.</p>
+          <h3 class="legal-h3">16.2. Confidential Mediation</h3>
+          <p>If the dispute is not resolved through informal negotiation within fifteen (15) days, the Parties shall submit the dispute to confidential mediation administered by the American Arbitration Association (AAA) under its Commercial Mediation Procedures. Mediation sessions shall commence within thirty (30) days of the mediation demand. Each Party shall bear its own costs and split mediator fees equally.</p>
+          <h3 class="legal-h3">16.3. Binding Arbitration &amp; Governing Law</h3>
+          <p>Any dispute not resolved by mediation within forty-five (45) days of initiating mediation shall be settled by final and binding arbitration administered by the AAA in Salt Lake City, Utah, before a single neutral arbitrator under its Commercial Arbitration Rules. Judgment on the award rendered by the arbitrator may be entered in any court having jurisdiction thereof. This Agreement shall be governed by the laws of the State of Utah. The prevailing party in arbitration or legal enforcement proceedings shall be entitled to recover reasonable attorney's fees and costs.</p>
+        </section>
+
+        <section id="section-17">
+          <h2 class="legal-h2">17. Equitable Relief &amp; Remedies</h2>
+          <h3 class="legal-h3">17.1. Injunctions &amp; Remedies</h3>
+          <p>Each Party acknowledges that a breach of this Agreement — particularly with respect to confidentiality or intellectual property — may cause substantial and irreparable harm for which monetary damages would be an inadequate remedy. Accordingly, the injured Party shall be entitled to seek injunctive and other equitable relief without the requirement to post bond. The enumeration of specific remedies in this Agreement shall not be exclusive of any other remedies available at law, in equity, or by statute.</p>
+          <h3 class="legal-h3">17.2. Non-Waiver</h3>
+          <p>A Party's failure or delay in exercising any right or remedy shall not be construed as a waiver of that right or remedy. A waiver of a breach of any provision shall not be considered a waiver of any subsequent breach.</p>
+        </section>
+
+        <section id="section-18">
+          <h2 class="legal-h2">18. Force Majeure</h2>
+          <h3 class="legal-h3">18.1. Excusable Delay &amp; Right to Terminate</h3>
+          <p>Service Provider shall not be liable or considered in default for any failure or delay in performing obligations due to events beyond its reasonable control, including acts of God, natural disasters, government actions, war, terrorism, civil unrest, labor disputes, or disruptions in power or telecommunications. If such an event continues for more than 30 days, Client may terminate this Agreement with prior written notice.</p>
+        </section>
+
+        <section id="section-19">
+          <h2 class="legal-h2">19. General Provisions</h2>
+          <h3 class="legal-h3">19.1. Entire Agreement</h3>
+          <p>This Agreement, together with all SOWs and Change Orders, constitutes the entire agreement between the Parties with respect to its subject matter and supersedes all prior discussions, negotiations, and agreements, oral or written.</p>
+          <h3 class="legal-h3">19.2. Amendment</h3>
+          <p>This Agreement may not be modified except by a written document signed by both Parties.</p>
+          <h3 class="legal-h3">19.3. Counterparts &amp; Electronic Signatures</h3>
+          <p>This Agreement may be executed in counterparts, including via fax, email, or other electronic means, each of which shall be considered an original and all of which together constitute one Agreement. Electronic signatures placed upon counterparts by a Party or their authorized agent shall be considered valid and legally binding.</p>
+          <h3 class="legal-h3">19.4. Severability</h3>
+          <p>If any provision of this Agreement is found unenforceable, that provision will be modified to the minimum extent necessary to make it enforceable, and the remainder of the Agreement will continue in full force and effect.</p>
+          <h3 class="legal-h3">19.5. Binding Effect &amp; Assignment</h3>
+          <p>The rights and obligations of the Parties under this Agreement are binding upon and inure to the benefit of their respective successors and permitted assigns. Neither Party may sell, assign, transfer, or delegate its rights or obligations under this Agreement without the prior written consent of the other Party.</p>
+          <h3 class="legal-h3">19.6. No Conflict</h3>
+          <p>Service Provider represents and warrants that entering into and performing this Agreement will not conflict with or result in a breach of any other agreement to which Service Provider is a party. If Service Provider discovers any outside relationship or activity that may conflict with Client's best interests, Service Provider will immediately disclose it to Client.</p>
+          <h3 class="legal-h3">19.7. Construction &amp; Interpretation</h3>
+          <p>Words and terms in this Agreement shall be construed in both feminine and masculine form where applicable, and in both singular and plural where applicable. Section headings are for convenience of reference only and shall not be used in interpreting or construing this Agreement. The invalidity, illegality, or unenforceability of any provision shall not affect the validity or enforceability of any other provision.</p>
+        </section>
+
+        <section id="section-20">
+          <h2 class="legal-h2">20. Notices</h2>
+          <h3 class="legal-h3">20.1. Formal Communication &amp; Delivery</h3>
+          <p>Any formal communication required or permitted under this Agreement (including cancellation notices, breach notifications, invoice disputes, or requests to cure a default) must be in writing and delivered via email with written acknowledgment of receipt, or via certified mail, return receipt requested, to the addresses provided. Notice is considered received on the date the receiving Party confirms receipt in writing, or on the date of certified mail delivery confirmation.</p>
+          <div class="legal-parties">
+            <div class="legal-party">
+              <div class="legal-party-label">Service Provider</div>
+              <p>Accelerate Media Group, Inc.<br>dba Sites by Sara<br>Attn: Sara Lambrinos<br>5769 S. Sagewood Drive<br>Salt Lake City, UT 84107<br><a href="mailto:sara@sitesbysara.com">sara@sitesbysara.com</a></p>
+            </div>
+            <div class="legal-party">
+              <div class="legal-party-label">Client</div>
+              <p>The legal business name, contact name, address and email listed on the signed copy of this agreement.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="section-21">
+          <h2 class="legal-h2">21. Acknowledgment</h2>
+          <h3 class="legal-h3">21.1. Full Understanding &amp; Legal Advice</h3>
+          <p>Each Party acknowledges that it has read and fully understands this Agreement, affirms its right to seek independent legal advice at its own expense prior to signing, and has had the opportunity to propose modifications before execution. Each Party further acknowledges receiving valuable consideration for executing this Agreement and confirms that no representations were made beyond those expressly contained herein.</p>
+        </section>
+
+        <section id="signatures">
+          <h2 class="legal-h2">Signatures</h2>
+          <div class="legal-parties">
+            <div class="legal-party">
+              <div class="legal-party-label">Sites by Sara</div>
+              <p><strong>Printed name:</strong> Sara Lambrinos<br><strong>Title:</strong> President &amp; Founder</p>
+            </div>
+            <div class="legal-party">
+              <div class="legal-party-label">Client</div>
+              <p>Signature, printed name, title and date are completed on the signed copy.</p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+    </div>
+  </div>
+</section>
