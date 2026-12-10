@@ -1818,7 +1818,8 @@
    HERO SLIDER + PROMO SLIDE (time-limited; December Deals 2026 is the current one)
    Slide 1 is the promo, slide 2 is the normal hero. After data-end the script removes the promo slide and the
    controls and the hero is exactly as before. To retire the promo for good, delete this CSS block, the
-   #homeHeroPromoSlide slide, the #homeHeroNav controls, the .home-hero-promo-bg layer and the slider script.
+   #homeHeroPromoSlide slide, the #homeHeroNav controls, the .home-hero-promo-bg and .home-hero-promo-fx layers and
+   the slider script.
    To run a different promo later, keep all of this and replace only the slide markup and the .home-dec-* rules
    (the layer colours below belong to the promo too).
    ============================================================ */
@@ -1926,7 +1927,7 @@
        the padding gives them room and the negative margin keeps the layout exactly as it was. */
     padding-bottom: 0.16em;
     margin-bottom: -0.16em;
-    background: linear-gradient(95deg, #FFE0C2 0%, #FF9C86 58%, var(--brand-coral) 100%);
+    background: linear-gradient(95deg, #FFE7A3 0%, #FFC38B 42%, #FF9C86 70%, var(--brand-coral) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -2102,6 +2103,164 @@
     }
   }
 
+  /* ---- December slide: festive layer (2026-12-10, same look as december-deals.html) ----
+     One layer behind the slides that fades in with the promo (.is-promo): falling snow (three tiled layers that slide
+     exactly one tile, so the loop is seamless), a string of coloured lights along the top and a low snow line along
+     the bottom. Decorative, aria-hidden, stops under prefers-reduced-motion. Delete it with the promo. */
+  .home-hero-promo-fx {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.7s ease, visibility 0s linear 0.7s;
+  }
+
+  .home-hero-root.is-promo .home-hero-promo-fx {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.7s ease, visibility 0s;
+  }
+
+  .home-snow {
+    position: absolute;
+    inset: 0;
+  }
+
+  .home-snow i {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: calc(var(--tile) * -1);
+    background-repeat: repeat;
+    background-size: var(--tile) var(--tile);
+    animation: home-snowfall var(--fall) linear infinite;
+    will-change: transform;
+  }
+
+  .home-snow i:nth-child(1) {
+    --tile: 220px;
+    --fall: 15s;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27220%27%20height=%27220%27%20viewBox=%270%200%20220%20220%27%3E%3Ccircle%20cx=%2730%27%20cy=%2740%27%20r=%272.2%27%20fill=%27white%27%20fill-opacity=%270.9%27/%3E%3Ccircle%20cx=%27110%27%20cy=%2715%27%20r=%271.6%27%20fill=%27white%27%20fill-opacity=%270.7%27/%3E%3Ccircle%20cx=%27180%27%20cy=%2790%27%20r=%272.6%27%20fill=%27white%27%20fill-opacity=%270.85%27/%3E%3Ccircle%20cx=%2770%27%20cy=%27140%27%20r=%271.8%27%20fill=%27white%27%20fill-opacity=%270.7%27/%3E%3Ccircle%20cx=%27150%27%20cy=%27190%27%20r=%272.1%27%20fill=%27white%27%20fill-opacity=%270.8%27/%3E%3Ccircle%20cx=%2720%27%20cy=%27200%27%20r=%271.4%27%20fill=%27white%27%20fill-opacity=%270.6%27/%3E%3Ccircle%20cx=%27125%27%20cy=%27110%27%20r=%271.2%27%20fill=%27white%27%20fill-opacity=%270.5%27/%3E%3C/svg%3E");
+  }
+
+  .home-snow i:nth-child(2) {
+    --tile: 340px;
+    --fall: 27s;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27340%27%20height=%27340%27%20viewBox=%270%200%20340%20340%27%3E%3Ccircle%20cx=%2750%27%20cy=%2760%27%20r=%271.3%27%20fill=%27white%27%20fill-opacity=%270.55%27/%3E%3Ccircle%20cx=%27160%27%20cy=%2720%27%20r=%271.6%27%20fill=%27white%27%20fill-opacity=%270.6%27/%3E%3Ccircle%20cx=%27260%27%20cy=%27100%27%20r=%271.2%27%20fill=%27white%27%20fill-opacity=%270.5%27/%3E%3Ccircle%20cx=%27300%27%20cy=%27230%27%20r=%271.7%27%20fill=%27white%27%20fill-opacity=%270.6%27/%3E%3Ccircle%20cx=%27100%27%20cy=%27200%27%20r=%271.3%27%20fill=%27white%27%20fill-opacity=%270.5%27/%3E%3Ccircle%20cx=%27200%27%20cy=%27300%27%20r=%271.5%27%20fill=%27white%27%20fill-opacity=%270.55%27/%3E%3Ccircle%20cx=%2720%27%20cy=%27310%27%20r=%271.1%27%20fill=%27white%27%20fill-opacity=%270.45%27/%3E%3Ccircle%20cx=%27330%27%20cy=%2740%27%20r=%271.2%27%20fill=%27white%27%20fill-opacity=%270.5%27/%3E%3C/svg%3E");
+  }
+
+  .home-snow i:nth-child(3) {
+    --tile: 180px;
+    --fall: 10s;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27180%27%20height=%27180%27%20viewBox=%270%200%20180%20180%27%3E%3Ccircle%20cx=%2740%27%20cy=%2750%27%20r=%273.4%27%20fill=%27white%27%20fill-opacity=%270.35%27/%3E%3Ccircle%20cx=%27130%27%20cy=%27120%27%20r=%273%27%20fill=%27white%27%20fill-opacity=%270.3%27/%3E%3Ccircle%20cx=%2790%27%20cy=%2720%27%20r=%272.6%27%20fill=%27white%27%20fill-opacity=%270.3%27/%3E%3C/svg%3E");
+  }
+
+  @keyframes home-snowfall {
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(var(--tile));
+    }
+  }
+
+  .home-lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 44px;
+    overflow: hidden;
+  }
+
+  .home-lights i {
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat-x;
+    background-size: 384px 44px;
+    background-position: center top;
+  }
+
+  .home-lights i:nth-child(1) {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27384%27%20height=%2744%27%20viewBox=%270%200%20384%2044%27%3E%3Cdefs%3E%3CradialGradient%20id=%27g0%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%23ea4e5f%27%20stop-opacity=%27.85%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%23ea4e5f%27%20stop-opacity=%270%27/%3E%3C/radialGradient%3E%3CradialGradient%20id=%27g1%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%23FFD27A%27%20stop-opacity=%27.85%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%23FFD27A%27%20stop-opacity=%270%27/%3E%3C/radialGradient%3E%3CradialGradient%20id=%27g2%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%237CC4FF%27%20stop-opacity=%27.85%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%237CC4FF%27%20stop-opacity=%270%27/%3E%3C/radialGradient%3E%3CradialGradient%20id=%27g3%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%234FD1A1%27%20stop-opacity=%27.85%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%234FD1A1%27%20stop-opacity=%270%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath%20d=%27M0%204Q48%2024%2096%204Q144%2024%20192%204Q240%2024%20288%204Q336%2024%20384%204%27%20fill=%27none%27%20stroke=%27white%27%20stroke-opacity=%27.38%27%20stroke-width=%271.6%27/%3E%3Crect%20x=%2745%27%20y=%2711%27%20width=%276%27%20height=%276%27%20rx=%271.2%27%20fill=%27%232B3270%27/%3E%3Cellipse%20cx=%2748%27%20cy=%2725%27%20rx=%275.5%27%20ry=%278.5%27%20fill=%27%23ea4e5f%27%20fill-opacity=%27.42%27/%3E%3Crect%20x=%27141%27%20y=%2711%27%20width=%276%27%20height=%276%27%20rx=%271.2%27%20fill=%27%232B3270%27/%3E%3Cellipse%20cx=%27144%27%20cy=%2725%27%20rx=%275.5%27%20ry=%278.5%27%20fill=%27%23FFD27A%27%20fill-opacity=%27.42%27/%3E%3Crect%20x=%27237%27%20y=%2711%27%20width=%276%27%20height=%276%27%20rx=%271.2%27%20fill=%27%232B3270%27/%3E%3Cellipse%20cx=%27240%27%20cy=%2725%27%20rx=%275.5%27%20ry=%278.5%27%20fill=%27%237CC4FF%27%20fill-opacity=%27.42%27/%3E%3Crect%20x=%27333%27%20y=%2711%27%20width=%276%27%20height=%276%27%20rx=%271.2%27%20fill=%27%232B3270%27/%3E%3Cellipse%20cx=%27336%27%20cy=%2725%27%20rx=%275.5%27%20ry=%278.5%27%20fill=%27%234FD1A1%27%20fill-opacity=%27.42%27/%3E%3C/svg%3E");
+  }
+
+  .home-lights i:nth-child(2) {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27384%27%20height=%2744%27%20viewBox=%270%200%20384%2044%27%3E%3Cdefs%3E%3CradialGradient%20id=%27g0%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%23ea4e5f%27%20stop-opacity=%27.85%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%23ea4e5f%27%20stop-opacity=%270%27/%3E%3C/radialGradient%3E%3CradialGradient%20id=%27g1%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%23FFD27A%27%20stop-opacity=%27.85%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%23FFD27A%27%20stop-opacity=%270%27/%3E%3C/radialGradient%3E%3CradialGradient%20id=%27g2%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%237CC4FF%27%20stop-opacity=%27.85%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%237CC4FF%27%20stop-opacity=%270%27/%3E%3C/radialGradient%3E%3CradialGradient%20id=%27g3%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%234FD1A1%27%20stop-opacity=%27.85%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%234FD1A1%27%20stop-opacity=%270%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx=%2748%27%20cy=%2725%27%20r=%2718%27%20fill=%27url(%23g0)%27/%3E%3Crect%20x=%2745%27%20y=%2711%27%20width=%276%27%20height=%276%27%20rx=%271.2%27%20fill=%27%232B3270%27/%3E%3Cellipse%20cx=%2748%27%20cy=%2725%27%20rx=%275.5%27%20ry=%278.5%27%20fill=%27%23ea4e5f%27/%3E%3Cellipse%20cx=%2746.2%27%20cy=%2721.5%27%20rx=%271.4%27%20ry=%272.8%27%20fill=%27white%27%20fill-opacity=%27.75%27/%3E%3Ccircle%20cx=%27240%27%20cy=%2725%27%20r=%2718%27%20fill=%27url(%23g2)%27/%3E%3Crect%20x=%27237%27%20y=%2711%27%20width=%276%27%20height=%276%27%20rx=%271.2%27%20fill=%27%232B3270%27/%3E%3Cellipse%20cx=%27240%27%20cy=%2725%27%20rx=%275.5%27%20ry=%278.5%27%20fill=%27%237CC4FF%27/%3E%3Cellipse%20cx=%27238.2%27%20cy=%2721.5%27%20rx=%271.4%27%20ry=%272.8%27%20fill=%27white%27%20fill-opacity=%27.75%27/%3E%3C/svg%3E");
+    animation: home-bulbs 2.6s ease-in-out infinite;
+  }
+
+  .home-lights i:nth-child(3) {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27384%27%20height=%2744%27%20viewBox=%270%200%20384%2044%27%3E%3Cdefs%3E%3CradialGradient%20id=%27g0%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%23ea4e5f%27%20stop-opacity=%27.85%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%23ea4e5f%27%20stop-opacity=%270%27/%3E%3C/radialGradient%3E%3CradialGradient%20id=%27g1%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%23FFD27A%27%20stop-opacity=%27.85%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%23FFD27A%27%20stop-opacity=%270%27/%3E%3C/radialGradient%3E%3CradialGradient%20id=%27g2%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%237CC4FF%27%20stop-opacity=%27.85%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%237CC4FF%27%20stop-opacity=%270%27/%3E%3C/radialGradient%3E%3CradialGradient%20id=%27g3%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%234FD1A1%27%20stop-opacity=%27.85%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%234FD1A1%27%20stop-opacity=%270%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx=%27144%27%20cy=%2725%27%20r=%2718%27%20fill=%27url(%23g1)%27/%3E%3Crect%20x=%27141%27%20y=%2711%27%20width=%276%27%20height=%276%27%20rx=%271.2%27%20fill=%27%232B3270%27/%3E%3Cellipse%20cx=%27144%27%20cy=%2725%27%20rx=%275.5%27%20ry=%278.5%27%20fill=%27%23FFD27A%27/%3E%3Cellipse%20cx=%27142.2%27%20cy=%2721.5%27%20rx=%271.4%27%20ry=%272.8%27%20fill=%27white%27%20fill-opacity=%27.75%27/%3E%3Ccircle%20cx=%27336%27%20cy=%2725%27%20r=%2718%27%20fill=%27url(%23g3)%27/%3E%3Crect%20x=%27333%27%20y=%2711%27%20width=%276%27%20height=%276%27%20rx=%271.2%27%20fill=%27%232B3270%27/%3E%3Cellipse%20cx=%27336%27%20cy=%2725%27%20rx=%275.5%27%20ry=%278.5%27%20fill=%27%234FD1A1%27/%3E%3Cellipse%20cx=%27334.2%27%20cy=%2721.5%27%20rx=%271.4%27%20ry=%272.8%27%20fill=%27white%27%20fill-opacity=%27.75%27/%3E%3C/svg%3E");
+    animation: home-bulbs 2.6s ease-in-out infinite -1.3s;
+  }
+
+  @keyframes home-bulbs {
+
+    0%,
+    100% {
+      opacity: 0.2;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+
+  /* low snow line; kept short so the slider controls (bottom centre) stay on the dark background */
+  .home-drift {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    display: block;
+    width: 100%;
+    height: clamp(14px, 1.8vw, 24px);
+  }
+
+  .home-drift-back {
+    fill: #B9D3F2;
+    fill-opacity: 0.4;
+  }
+
+  .home-drift-front {
+    fill: var(--bg-light);
+  }
+
+  /* snowflake marker instead of the yellow dot (promo slide only), gold in the title gradient */
+  #homeHeroPromoSlide .home-hero-eyebrow-dot {
+    --flake: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27black%27%20stroke-width=%272%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M12%202v20M4%207l16%2010M4%2017L20%207M9%204l3%203%203-3M9%2020l3-3%203%203%27/%3E%3C/svg%3E");
+    width: 15px;
+    height: 15px;
+    border-radius: 0;
+    background-color: #FFD27A;
+    -webkit-mask: var(--flake) center / contain no-repeat;
+    mask: var(--flake) center / contain no-repeat;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .home-snow i,
+    .home-lights i {
+      animation: none;
+      will-change: auto;
+    }
+
+    .home-lights i:nth-child(2),
+    .home-lights i:nth-child(3) {
+      opacity: 0.6;
+    }
+
+    .home-hero-promo-fx {
+      transition: none;
+    }
+  }
+
   /* ---- Slider controls ---- */
   .home-hero-nav {
     position: absolute;
@@ -2272,6 +2431,14 @@
 
   <section class="home-hero-root is-promo has-slider" aria-label="Introduction">
     <div class="home-hero-promo-bg" aria-hidden="true"></div>
+    <div class="home-hero-promo-fx" aria-hidden="true">
+      <div class="home-snow"><i></i><i></i><i></i></div>
+      <div class="home-lights"><i></i><i></i><i></i></div>
+      <svg class="home-drift" viewBox="0 0 1440 24" preserveAspectRatio="none" focusable="false">
+        <path class="home-drift-back" d="M0 14C140 4 300 4 460 12S760 22 920 13 1240 3 1440 11V24H0Z"></path>
+        <path class="home-drift-front" d="M0 19C180 11 340 11 520 17S840 23 1020 16 1300 10 1440 16V24H0Z"></path>
+      </svg>
+    </div>
     <canvas class="home-hero-dots" id="homeHeroDots" aria-hidden="true"></canvas>
     <div class="home-hero-mesh" aria-hidden="true"></div>
     <div class="home-hero-shapes" aria-hidden="true">
@@ -2554,6 +2721,8 @@
           slides.removeAttribute('aria-label');
         }
         if (root) root.classList.remove('is-promo', 'has-slider');
+        var fx = root && root.querySelector('.home-hero-promo-fx');
+        if (fx && fx.parentNode) fx.parentNode.removeChild(fx);
       })();
     </script>
   </section>
